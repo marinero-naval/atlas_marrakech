@@ -10,6 +10,7 @@ const paths={
  up:'M12 20V4M5 11L12 4L19 11',
  person:'M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7ZM4 21V19Q4 14 12 14Q20 14 20 19V21Z',
  flag:'M5 22V3M5 4C10 0 15 8 21 4V15C15 19 10 11 5 15',
+ shield:'M12 3L20 6V11Q20 18 12 21.5Q4 18 4 11V6ZM12 8V13M12 16.5V16.6',
  map:'M3 5L9 3L15 5L21 3V19L15 21L9 19L3 21ZM9 3V19M15 5V21',fav:'M5 21V4Q5 3 6 3H18Q19 3 19 4V21L12 16Z',sound:'M3 9H7L12 5V19L7 15H3ZM16 9Q19 12 16 15M19 6Q25 12 19 18',info:'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12ZM12 11V17M12 7V7.2',save:'M12 3V15L7 10M12 15L17 10M3 15V20H21V15',ok:'M4 13L10 19L21 5',x:'M5 5L19 19M5 19L19 5',search:'M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10ZM16 16L22 22',view:'M3 9V3H9M15 3H21V9M21 15V21H15M3 15V21H9',pin:'M12 22S4 14 4 9A8 8 0 0 1 20 9C20 14 12 22 12 22ZM15 9A3 3 0 1 1 9 9A3 3 0 1 1 15 9',locate:'M20 12A8 8 0 1 1 4 12A8 8 0 1 1 20 12ZM12 2V6M12 18V22M2 12H6M18 12H22M12 12H12.2'}
 function ico(k,w=21,fill=false){return '<svg aria-hidden="true" width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="'+(fill?'currentColor':'none')+'" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="'+paths[k]+'"/></svg>'}
 const b=(s,fn,cl='',attrs='')=>'<button class="'+cl+'" onclick="'+fn+'" '+attrs+'>'+s+'</button>',cap=s=>'<div class="caps">'+s+'</div>',img=(i,alt='')=>'<img alt="'+alt+'" src="'+imageURL(i)+'">',p=s=>'<p>'+s+'</p>',small=s=>'<div class="small">'+s+'</div>'
@@ -19,7 +20,7 @@ function pop(title,html,big=false){dlg.className=big?'big':'';dlg.innerHTML='<di
 dlg.onclose=()=>{stopSound();if(afterClose){afterClose();afterClose=null}}
 dlg.addEventListener('click',e=>{if(e.target===dlg){let r=dlg.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)dlg.close()}})
 function showPlace(id){site=id;scope=id==='agafay'?2:['gueliz','majorelle','menara'].includes(id)?1:0;go('map')}
-const navIcons={map:'map',history:'scroll',culture:'museum',words:'speech'}
+const navIcons={map:'map',history:'scroll',culture:'museum',words:'speech',safety:'shield'}
 for(const button of $$('#nav button')){
  button.innerHTML=ico(navIcons[button.dataset.page],25)
  button.onclick=()=>{
@@ -40,6 +41,7 @@ function go(next){
  if(next==='history')historyView()
  if(next==='culture')cultureView()
  if(next==='words')dictionary()
+ if(next==='safety')safetyView()
  if(next==='map')mapView()
  window.scrollTo(0,0)
 }
@@ -49,9 +51,12 @@ function cultureView(){
   <article class="storycard">
    ${img(i,photos[i].title)}<h2>${title}</h2>${p(body)}
   </article>`).join('')
- const cautions=precautions.map(([title,body])=>`<article class="topic"><h3>${title}</h3>${p(body)}</article>`).join('')
- root.innerHTML=`<div class="top"><h1>Vida cotidiana</h1></div><div class="more fade">${stories}</div>
- <section class="precautions fade"><h2>Precauciones</h2>${cautions}</section>`
+ root.innerHTML=`<div class="top"><h1>Cultura</h1></div><div class="more fade">${stories}</div>`
+}
+
+function safetyView(){
+ const cautions=precautions.map(([title,body])=>`<article class="topic"><h2>${title}</h2>${p(body)}</article>`).join('')
+ root.innerHTML=`<div class="top"><h1>Precauciones</h1></div><section class="precautions fade">${cautions}</section>`
 }
 
 const historyTopics=[
@@ -687,7 +692,7 @@ function restoreView(){
  if(view.langTab==='words')langTab='words'
  if(groups[view.group])group=view.group
  if(typeof view.search==='string')search=view.search
- go(['map','history','culture','words'].includes(view.page)?view.page:'history')
+ go(['map','history','culture','words','safety'].includes(view.page)?view.page:'history')
  if(view.top>0)window.scrollTo(0,view.top)
 }
 history.scrollRestoration='manual'
