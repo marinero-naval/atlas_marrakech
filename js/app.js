@@ -16,7 +16,7 @@ const paths={
  map:'M3 5L9 3L15 5L21 3V19L15 21L9 19L3 21ZM9 3V19M15 5V21',fav:'M5 21V4Q5 3 6 3H18Q19 3 19 4V21L12 16Z',sound:'M3 9H7L12 5V19L7 15H3ZM16 9Q19 12 16 15M19 6Q25 12 19 18',info:'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12ZM12 11V17M12 7V7.2',save:'M12 3V15L7 10M12 15L17 10M3 15V20H21V15',ok:'M4 13L10 19L21 5',x:'M5 5L19 19M5 19L19 5',search:'M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10ZM16 16L22 22',view:'M3 9V3H9M15 3H21V9M21 15V21H15M3 15V21H9',pin:'M12 22S4 14 4 9A8 8 0 0 1 20 9C20 14 12 22 12 22ZM15 9A3 3 0 1 1 9 9A3 3 0 1 1 15 9',locate:'M20 12A8 8 0 1 1 4 12A8 8 0 1 1 20 12ZM12 2V6M12 18V22M2 12H6M18 12H22M12 12H12.2'}
 function ico(k,w=21,fill=false){return '<svg aria-hidden="true" width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="'+(fill?'currentColor':'none')+'" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="'+paths[k]+'"/></svg>'}
 const b=(s,fn,cl='',attrs='')=>'<button class="'+cl+'" onclick="'+fn+'" '+attrs+'>'+s+'</button>',cap=s=>'<div class="caps">'+s+'</div>',img=(i,alt='')=>'<img alt="'+alt+'" src="'+imageURL(i)+'">',p=s=>'<p>'+s+'</p>',small=s=>'<div class="small">'+s+'</div>'
-let epoch=2,site='riad',scope=0,group='',search='',langTab='general',cultureTab='customs',page='history',tipTimer,stopMap=()=>{},redrawMap=()=>{},afterClose=null
+let epoch=2,site='riad',scope=0,group='',search='',langTab='general',cultureTab='customs',page='map',tipTimer,stopMap=()=>{},redrawMap=()=>{},afterClose=null
 function toast(s){clearTimeout(tipTimer);$('#msg').textContent=s;tipTimer=setTimeout(()=>$('#msg').textContent='',3800)}
 function pop(title,html,big=false){dlg.className=big?'big':'';dlg.innerHTML='<div class="bar dtop"><h3 id="dialog-title">'+title+'</h3>'+b(ico('x'),'dlg.close()','','aria-label="Cerrar"')+'</div>'+html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 dlg.onclose=()=>{stopSound();if(afterClose){afterClose();afterClose=null}}
@@ -651,7 +651,7 @@ let pick,zoomBy,fitMap
 function changeScope(n){scope=n;if(n===2)area='marr';if(n===0&&!['riad','plaza','ben'].includes(site))site='riad';go('map')}
 // Los rótulos del mapa se miden con la tipografía ya cargada.
 document.fonts.load('500 16px Figtree').then(()=>redrawMap())
-// Al recargar se vuelve a la misma sección y al mismo punto. En una ventana nueva se empieza por Historia.
+// Al recargar se vuelve a la misma sección y al mismo punto. En una ventana nueva se empieza por el mapa.
 window.addEventListener('pagehide',()=>{
  try{sessionStorage.setItem('atlas-view',JSON.stringify({page,epoch,site,scope,area,langTab,cultureTab,group,search,top:scrollY}))}catch{}
 })
@@ -666,7 +666,7 @@ function restoreView(){
  if(cultureTabs.some(([tab])=>tab===view.cultureTab))cultureTab=view.cultureTab
  if(groups[view.group])group=view.group
  if(typeof view.search==='string')search=view.search
- go(['map','history','culture','words','safety'].includes(view.page)?view.page:'history')
+ go(['map','history','culture','words','safety'].includes(view.page)?view.page:'map')
  if(view.top>0)window.scrollTo(0,view.top)
 }
 history.scrollRestoration='manual'

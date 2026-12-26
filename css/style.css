@@ -331,3 +331,5 @@ dialog{border:none;background:var(--cream);padding:0;color:var(--ink);width:min(
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:520px){.dictbar{flex-wrap:wrap;row-gap:7px}.dictbar .outline{padding:8px 9px;font-size:13px}.dictbar .small{font-size:12px}.dictbar .mode button{padding:7px 8px;font-size:13px}}
 @media(max-width:700px){.top .tabs{margin-inline:auto}}
+/* Sin línea separadora justo debajo del título. */
+.block:first-child,.precautions .topic:first-child{border-top:0;padding-top:12px}
