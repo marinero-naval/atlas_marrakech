@@ -1,0 +1,22 @@
+{
+ "name": "Marrakech · Atlas de bolsillo",
+ "short_name": "Marrakech",
+ "lang": "es",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#faf9f5",
+ "theme_color": "#faf9f5",
+ "icons": [
+  {
+   "src": "images/icono-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "images/icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
