@@ -10,11 +10,20 @@ const paths={
  up:'M4 16L12 8L20 16',
  person:'M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7ZM4 21V19Q4 14 12 14Q20 14 20 19V21Z',
  flag:'M5 22V3M5 4C10 0 15 8 21 4V15C15 19 10 11 5 15',
+ signpost:'M12 3V21M12 4.5H18.5L21 7L18.5 9.5H12M12 11.5H5.5L3 14L5.5 16.5H12M9 21H15',
+ bag:'M5 8H19L20.5 20.5H3.5ZM8.5 11V7A3.5 3.5 0 0 1 15.5 7V11',
+ moto:'M8 17A3 3 0 1 1 2 17A3 3 0 1 1 8 17ZM22 17A3 3 0 1 1 16 17A3 3 0 1 1 22 17ZM5 17L8 11.5H15.5L12.5 17H5M4.5 9.5H8L9.5 11.5M19 17L15 6.5H12.5',
+ eye:'M2 12Q6.5 5 12 5Q17.5 5 22 12Q17.5 19 12 19Q6.5 19 2 12ZM15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12Z',
+ heart:'M12 20.5C5 15.5 2.5 12 2.5 8.5A4.9 4.9 0 0 1 12 6.5A4.9 4.9 0 0 1 21.5 8.5C21.5 12 19 15.5 12 20.5Z',
+ pill:'M10.5 20.5A4.95 4.95 0 0 1 3.5 13.5L13.5 3.5A4.95 4.95 0 0 1 20.5 10.5ZM8.5 8.5L15.5 15.5',
+ taxi:'M4 17.5V12.5L6 8H18L20 12.5V17.5ZM9.5 8V5H14.5V8M4 12.5H20M6.5 17.5V20M17.5 17.5V20M7.5 15H8M16 15H16.5',
+ drop:'M12 3C8 8 5.5 11 5.5 14.5A6.5 6.5 0 0 0 18.5 14.5C18.5 11 16 8 12 3Z',
+ phone:'M22 16.9V19.9A2 2 0 0 1 19.8 21.9A19.8 19.8 0 0 1 11.2 18.9A19.5 19.5 0 0 1 5.2 12.9A19.8 19.8 0 0 1 2.1 4.2A2 2 0 0 1 4.1 2H7.1A2 2 0 0 1 9.1 3.7A12.8 12.8 0 0 0 9.8 6.5A2 2 0 0 1 9.4 8.6L8.1 9.9A16 16 0 0 0 14.1 15.9L15.4 14.6A2 2 0 0 1 17.5 14.2A12.8 12.8 0 0 0 20.3 14.9A2 2 0 0 1 22 16.9Z',
  shield:'M12 3L20 6V11Q20 18 12 21.5Q4 18 4 11V6ZM12 8V13M12 16.5V16.6',
  map:'M3 5L9 3L15 5L21 3V19L15 21L9 19L3 21ZM9 3V19M15 5V21',fav:'M5 21V4Q5 3 6 3H18Q19 3 19 4V21L12 16Z',sound:'M3 9H7L12 5V19L7 15H3ZM16 9Q19 12 16 15M19 6Q25 12 19 18',info:'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12ZM12 11V17M12 7V7.2',save:'M12 3V15L7 10M12 15L17 10M3 15V20H21V15',ok:'M4 13L10 19L21 5',x:'M5 5L19 19M5 19L19 5',search:'M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10ZM16 16L22 22',view:'M3 9V3H9M15 3H21V9M21 15V21H15M3 15V21H9',pin:'M12 22S4 14 4 9A8 8 0 0 1 20 9C20 14 12 22 12 22ZM15 9A3 3 0 1 1 9 9A3 3 0 1 1 15 9',locate:'M20 12A8 8 0 1 1 4 12A8 8 0 1 1 20 12ZM12 2V6M12 18V22M2 12H6M18 12H22M12 12H12.2'}
 function ico(k,w=21,fill=false){return '<svg aria-hidden="true" width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="'+(fill?'currentColor':'none')+'" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="'+paths[k]+'"/></svg>'}
 const b=(s,fn,cl='',attrs='')=>'<button class="'+cl+'" onclick="'+fn+'" '+attrs+'>'+s+'</button>',cap=s=>'<div class="caps">'+s+'</div>',img=(i,alt='')=>'<img alt="'+alt+'" src="'+imageURL(i)+'">',p=s=>'<p>'+s+'</p>',small=s=>'<div class="small">'+s+'</div>'
-let epoch=2,site='riad',scope=0,group='',search='',langTab='general',cultureTab='customs',page='map',tipTimer,stopMap=()=>{},redrawMap=()=>{},afterClose=null
+let epoch=2,site='riad',scope=0,group='',search='',langTab='general',cultureTab='customs',page='map',caution=-1,tipTimer,stopMap=()=>{},redrawMap=()=>{},afterClose=null
 function toast(s){clearTimeout(tipTimer);$('#msg').textContent=s;tipTimer=setTimeout(()=>$('#msg').textContent='',3800)}
 function pop(title,html,big=false){dlg.className=big?'big':'';dlg.innerHTML='<div class="bar dtop"><h3 id="dialog-title">'+title+'</h3>'+b(ico('x'),'dlg.close()','','aria-label="Cerrar"')+'</div>'+html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 dlg.onclose=()=>{stopSound();if(afterClose){afterClose();afterClose=null}}
@@ -25,6 +34,7 @@ for(const button of $$('#nav button')){
  button.innerHTML=ico(navIcons[button.dataset.page],25)
  button.onclick=()=>{
   if(button.dataset.page==='culture')cultureTab='customs'
+  if(button.dataset.page==='safety')caution=-1
   if(button.dataset.page==='words'){langTab='general';group='';search=''}
   go(button.dataset.page)
  }
@@ -93,9 +103,25 @@ const bullets=list=>`<ul>${list.map(item=>`<li>${item}</li>`).join('')}</ul>`
 const economyView=()=>`<section class="economy fade">${economy.map(({title,text,rows,note,after,list})=>`
   <article class="topic"><h2>${title}</h2><div>${text?p(text):''}${rows?bars(rows,note):''}${after?p(after):''}${list?bullets(list):''}</div></article>`).join('')}</section>`
 
+// Cada precaución es un icono. Al pulsarlo se abre su descripción y, si se repite, se cierra.
 function safetyView(){
- const cautions=precautions.map(([title,body])=>`<article class="topic"><h2>${title}</h2>${Array.isArray(body)?bullets(body):p(body)}</article>`).join('')
- root.innerHTML=`<div class="top centered"><h1>Precauciones</h1></div><section class="precautions fade">${cautions}</section>`
+ const tiles=precautions.map(([title,icon],i)=>
+  b(ico(icon,30)+'<span>'+title+'</span>','openCaution('+i+')','caution','aria-controls="caution-text"')).join('')
+ root.innerHTML=`<h1 class="unseen">Precauciones</h1>
+  <section class="precautions fade"><div class="cautions">${tiles}</div><div id="caution-text" aria-live="polite"></div></section>`
+ showCaution()
+}
+function openCaution(i){
+ caution=caution===i?-1:i
+ showCaution()
+}
+function showCaution(){
+ $$('.caution').forEach((tile,i)=>{
+  tile.classList.toggle('on',i===caution)
+  tile.setAttribute('aria-expanded',i===caution)
+ })
+ const [title,,body]=precautions[caution]||[]
+ $('#caution-text').innerHTML=title?`<article class="fade"><h2>${title}</h2>${Array.isArray(body)?bullets(body):p(body)}</article>`:''
 }
 
 const historyTopics=[
@@ -679,12 +705,13 @@ function changeScope(n){scope=n;if(n===2)area='marr';if(n===0&&!['riad','plaza',
 document.fonts.load('500 16px Figtree').then(()=>redrawMap())
 // Al recargar se vuelve a la misma sección y al mismo punto. En una ventana nueva se empieza por el mapa.
 window.addEventListener('pagehide',()=>{
- try{sessionStorage.setItem('atlas-view',JSON.stringify({page,epoch,site,scope,area,langTab,cultureTab,group,search,top:scrollY}))}catch{}
+ try{sessionStorage.setItem('atlas-view',JSON.stringify({page,epoch,site,scope,area,langTab,cultureTab,caution,group,search,top:scrollY}))}catch{}
 })
 function restoreView(){
  let view={}
  try{view=JSON.parse(sessionStorage.getItem('atlas-view'))||{}}catch{}
  if(periods[view.epoch])epoch=view.epoch
+ if(precautions[view.caution])caution=view.caution
  if(places[view.site])site=view.site
  if([0,1,2].includes(view.scope))scope=view.scope
  if(region[view.area])area=view.area
