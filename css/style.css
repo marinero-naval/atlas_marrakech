@@ -334,3 +334,5 @@ dialog{border:none;background:var(--cream);padding:0;color:var(--ink);width:min(
 /* Sin línea separadora justo debajo del título. */
 .block:first-child,.precautions .topic:first-child{border-top:0;padding-top:12px}
 .era-cover,.era-cover button{touch-action:pan-y pinch-zoom}
+::view-transition{pointer-events:none}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.4s;animation-timing-function:ease-in-out}

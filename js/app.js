@@ -31,7 +31,30 @@ for(const button of $$('#nav button')){
   go(button.dataset.page)
  }
 }
+// Al pasar a otra página, la anterior se funde con la nueva. Dentro de la misma página el cambio es directo.
 function go(next){
+ if(next===page||calm()){show(next);return}
+ const change=()=>{
+  show(next)
+  // El fundido general sustituye a la entrada propia de cada página.
+  $$('#root .fade').forEach(block=>block.classList.remove('fade'))
+ }
+ if(!document.startViewTransition){
+  change()
+  root.animate([{opacity:0},{opacity:1}],{duration:380,easing:'ease-out'})
+  return
+ }
+ const transition=document.startViewTransition(async()=>{
+  change()
+  // Se espera un momento a las fotos visibles para que no aparezcan de golpe.
+  const visible=[...root.querySelectorAll('img')].filter(image=>image.getBoundingClientRect().top<innerHeight)
+  await Promise.race([Promise.allSettled(visible.map(image=>image.decode())),new Promise(done=>setTimeout(done,180))])
+ })
+ // Si se toca otra página enseguida, la transición anterior se interrumpe sin más.
+ transition.ready.catch(()=>{})
+ transition.finished.catch(()=>{})
+}
+function show(next){
  page=next
  if(dlg.open)dlg.close()
  stopSound()
@@ -684,7 +707,7 @@ function restoreView(){
  if(cultureTabs.some(([tab])=>tab===view.cultureTab))cultureTab=view.cultureTab
  if(groups[view.group])group=view.group
  if(typeof view.search==='string')search=view.search
- go(['map','history','culture','words','safety'].includes(view.page)?view.page:'map')
+ show(['map','history','culture','words','safety'].includes(view.page)?view.page:'map')
  if(view.top>0)window.scrollTo(0,view.top)
 }
 history.scrollRestoration='manual'
