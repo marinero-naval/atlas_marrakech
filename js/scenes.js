@@ -14,7 +14,7 @@ function photoCredits(){
   <p>Las vistas históricas son interpretaciones generadas con IA y sus detalles son orientativos. En el Haouz, ambas vistas son ilustraciones.</p>
   <p>Fotografías de Wikimedia Commons adaptadas a la pantalla y convertidas a WebP. Las recreaciones basadas en ellas se publican con la misma licencia que la fotografía de origen.</p>
   ${Object.keys(photos).map(key=>`<p><strong>${photos[key].title}</strong>${scenes[key]?' · Foto y recreación':''}<br>${photoCredit(key)}</p>`).join('')}
-  ${places.riad?`<p>La ficha de ${places.riad[0]} muestra una ilustración de un patio tradicional. La fotografía de un riad en Cultura corresponde a otro alojamiento.</p>`:''}
+  <p>La ficha del riad muestra una ilustración de un patio tradicional. La fotografía de un riad en Cultura corresponde a otro alojamiento.</p>
  </div>`
 }
 

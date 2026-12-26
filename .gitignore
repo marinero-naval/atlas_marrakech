@@ -1,0 +1,5 @@
+.DS_Store
+# JPEG originales que la web no utiliza
+/images/[0-9]*.jpg
+!/images/001.jpg
+!/images/018.jpg

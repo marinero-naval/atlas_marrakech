@@ -1,7 +1,6 @@
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],root=$('#root'),dlg=$('#dlg')
 const imageURL=n=>photos[n]?'images/fotos/'+n+'.webp':'images/'+String(n).padStart(3,'0')+'.jpg'
-// La copia para el móvil lleva todos los audios en un solo archivo.
-const audioURL=n=>window.audioPack?.(n)??'audio/'+String(n).padStart(3,'0')+'.mp3'
+const audioURL=n=>'audio/'+String(n).padStart(3,'0')+'.mp3'
 const paths={
  museum:'M12 2.8L21 8H3ZM6 11.5V17M10 11.5V17M14 11.5V17M18 11.5V17M3.5 20.5H20.5',
  scroll:'M5 8H2.5V5.5A2.25 2.25 0 0 1 7 5.5V18.5A2.25 2.25 0 0 0 11.5 18.5V16.5H21.5V18.5A2.25 2.25 0 0 1 19.25 20.75H9.25M4.75 3.25H16.5A2.25 2.25 0 0 1 18.75 5.5V16.5M10.5 8H15.5M10.5 12H15.5',
@@ -14,9 +13,7 @@ const paths={
  map:'M3 5L9 3L15 5L21 3V19L15 21L9 19L3 21ZM9 3V19M15 5V21',fav:'M5 21V4Q5 3 6 3H18Q19 3 19 4V21L12 16Z',sound:'M3 9H7L12 5V19L7 15H3ZM16 9Q19 12 16 15M19 6Q25 12 19 18',info:'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12ZM12 11V17M12 7V7.2',save:'M12 3V15L7 10M12 15L17 10M3 15V20H21V15',ok:'M4 13L10 19L21 5',x:'M5 5L19 19M5 19L19 5',search:'M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10ZM16 16L22 22',view:'M3 9V3H9M15 3H21V9M21 15V21H15M3 15V21H9',pin:'M12 22S4 14 4 9A8 8 0 0 1 20 9C20 14 12 22 12 22ZM15 9A3 3 0 1 1 9 9A3 3 0 1 1 15 9',locate:'M20 12A8 8 0 1 1 4 12A8 8 0 1 1 20 12ZM12 2V6M12 18V22M2 12H6M18 12H22M12 12H12.2'}
 function ico(k,w=21,fill=false){return '<svg aria-hidden="true" width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="'+(fill?'currentColor':'none')+'" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="'+paths[k]+'"/></svg>'}
 const b=(s,fn,cl='',attrs='')=>'<button class="'+cl+'" onclick="'+fn+'" '+attrs+'>'+s+'</button>',cap=s=>'<div class="caps">'+s+'</div>',img=(i,alt='')=>'<img alt="'+alt+'" src="'+imageURL(i)+'">',p=s=>'<p>'+s+'</p>',small=s=>'<div class="small">'+s+'</div>'
-// Punto de referencia del mapa. La copia para publicar no incluye el riad.
-const home=places.riad?'riad':'plaza'
-let epoch=2,site=home,scope=0,group='',search='',langTab='general',page='history',tipTimer,stopMap=()=>{},redrawMap=()=>{},afterClose=null
+let epoch=2,site='riad',scope=0,group='',search='',langTab='general',page='history',tipTimer,stopMap=()=>{},redrawMap=()=>{},afterClose=null
 function toast(s){clearTimeout(tipTimer);$('#msg').textContent=s;tipTimer=setTimeout(()=>$('#msg').textContent='',3800)}
 function pop(title,html,big=false){dlg.className=big?'big':'';dlg.innerHTML='<div class="bar dtop"><h3 id="dialog-title">'+title+'</h3>'+b(ico('x'),'dlg.close()','','aria-label="Cerrar"')+'</div>'+html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 dlg.onclose=()=>{stopSound();if(afterClose){afterClose();afterClose=null}}
@@ -103,7 +100,7 @@ function eraContent(){
    <section class="topic"><h2>${label}</h2><p>${era[key]}</p></section>`).join('')}
   <section class="monuments">
    <h2>Monumentos y puntos de interés</h2>
-   ${era.sites.filter(id=>places[id]).map(monument).join('')}
+   ${era.sites.map(monument).join('')}
   </section>`
 }
 
@@ -346,7 +343,7 @@ function mapView(){
  if(scope===2)area=site==='agafay'?'agafay':area
  const regionMode=scope===2
  const items=regionMode?Object.keys(region):Object.keys(places).filter(k=>k!=='agafay'&&(scope||!['gueliz','menara','majorelle'].includes(k)))
- if(!items.includes(regionMode?area:site))site=home
+ if(!items.includes(regionMode?area:site))site='riad'
  const modes=['La Medina','Marrakech','Marruecos'].map((name,i)=>b(name,'changeScope('+i+')',scope===i?'on':'',`aria-pressed="${scope===i}"`)).join('')
  root.innerHTML=`
   <div class="top map-top"><h1 class="unseen">Mapa</h1><div class="mode">${modes}</div></div>
@@ -360,7 +357,7 @@ function mapView(){
      ${b('+','zoomBy(1.45)','','aria-label="Acercar"')}
      ${b('−','zoomBy(1/1.45)','','aria-label="Alejar"')}
      ${b(ico('view',18),'fitMap()','','aria-label="Encuadrar"')}
-     ${regionMode||!places.riad?'':b(ico('locate',19),"pick('riad',true)",'','aria-label="Ver el riad"')}
+     ${regionMode?'':b(ico('locate',19),"pick('riad',true)",'','aria-label="Ver el riad"')}
     </div>
     ${osmLink}
    </div>
@@ -370,7 +367,7 @@ function mapView(){
   </div>
   <div class="mapnote small">${regionMode?
    'Esquema de las dos orillas, con posiciones geográficas aproximadas. Elige un punto para relacionarlo con su época.':
-   'Toca un punto para conocer el lugar. Arrastra para recorrer el plano y amplía para ver más nombres e imágenes. La línea azul es el Issil, el río de Marrakech, que baja casi seco buena parte del año. Las distancias son en línea recta.'+(places.riad?' El patio del riad es una recreación.':'')}</div>`
+   'Toca un punto para conocer el lugar. Arrastra para recorrer el plano y amplía para ver más nombres e imágenes. La línea azul es el Issil, el río de Marrakech, que baja casi seco buena parte del año. Las distancias son en línea recta. El patio del riad es una recreación.'}</div>`
  const viewport=$('#view'),canvas=$('canvas'),ctx=canvas.getContext('2d'),pins=$('#pins')
  const moving=new Map()
  let W,H,S,x0,y0,base,focus=regionMode?area:site,movingPin=null,down,slip=false
@@ -453,10 +450,10 @@ function mapView(){
   let html
   if(regionMode)html=`<h3>${place[0]}</h3>${p(place[5])}${epochMark(place[4])}`
   else{
-   const [x,y]=coords(k),[u,l]=coords(home),d=Math.hypot(x-u,y-l)
+   const [x,y]=coords(k),[u,l]=coords('riad'),d=Math.hypot(x-u,y-l)
    const dir=['norte','noreste','este','sureste','sur','suroeste','oeste','noroeste'][(8+Math.round(Math.atan2(x-u,l-y)*4/Math.PI))%8]
-   const where=k===home?place[9]||'En el centro de la Medina':
-    'A unos '+(d>=1000?(d/1000).toFixed(1).replace('.',',')+' km':Math.round(d/10)*10+' m')+' al '+dir+(places.riad?' del riad':' de Jemaa el Fna')+' en línea recta'
+   const where=k==='riad'?place[9]:
+    'A unos '+(d>=1000?(d/1000).toFixed(1).replace('.',',')+' km':Math.round(d/10)*10+' m')+' al '+dir+' del riad en línea recta'
    html=`<img class="placepic" src="${imageURL(place[4])}" alt="${photos[place[4]]?.title||'Recreación de un patio de riad'}">
     ${cap(place[6])}<h3>${place[0]}</h3>${small(where)}${p(place[7])}${epochMark(place[5])}`
   }
@@ -627,7 +624,7 @@ function mapView(){
  let ob=new ResizeObserver(()=>{if(viewport.clientWidth!==W||viewport.clientHeight!==H)fit()});ob.observe(viewport);stopMap=()=>ob.disconnect()
 }
 let pick,zoomBy,fitMap
-function changeScope(n){scope=n;if(n===2)area='marr';if(n===0&&!['riad','plaza','ben'].includes(site))site=home;go('map')}
+function changeScope(n){scope=n;if(n===2)area='marr';if(n===0&&!['riad','plaza','ben'].includes(site))site='riad';go('map')}
 const refs=[
  ['UNESCO · Medina de Marrakech','https://whc.unesco.org/es/list/331'],['Metropolitan Museum · Almorávides y almohades','https://www.metmuseum.org/es/essays/the-art-of-the-almoravid-and-almohad-periods-ca-1062-1269'],['Metropolitan Museum · El minbar de Córdoba','https://resources.metmuseum.org/resources/metpublications/pdf/The_Minbar_from_the_Kutubiyya_Mosque.pdf'],['Turismo de Marruecos · Dinastías','https://www.visitmorocco.com/es/descubrir-marruecos/historia-dinastica-de-marruecos'],['UNESCO · La medina de Fez','https://whc.unesco.org/en/list/170/'],['UNESCO · Rabat','https://whc.unesco.org/en/list/1401/'],['UNESCO · La tradición oral de Jemaa el Fna','https://ich.unesco.org/en/RL/jemaa-el-fna-square-and-its-cultural-space-00014'],['Archnet · Qubba','https://www.archnet.org/sites/1739'],['Archnet · Mezquita de la Kasbah','https://www.archnet.org/sites/1743'],['Archnet · El Badi','https://www.archnet.org/sites/20915'],['Archnet · La Bahía','https://www.archnet.org/sites/2843'],['Madrasa Ben Youssef · Historia','https://www.medersabenyoussef.ma/en/histoire/'],['Turismo de Marrakech · Mellah','https://visitmarrakech.com/es/listing/le-mellah/'],['Constitución marroquí de 2011','https://maroc.ma/sites/default/files/2024-10/constitution_du_1er_juillet_2011.pdf'],['Mapa © OpenStreetMap y colaboradores · ODbL 1.0','https://www.openstreetmap.org/copyright'],['Peace Corps Morocco · Moroccan Arabic, lecciones 1–30','https://files.peacecorps.gov/multimedia/audio/languagelessons/morocco/MO_Arabic_Language_Lessons.pdf'],['Lingua Libre · Darija','https://commons.wikimedia.org/wiki/Category:Lingua_Libre_pronunciation-ary'],['Licencia de las grabaciones de Lingua Libre · CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/']
 ]
@@ -645,7 +642,7 @@ const cultureSources=[
 ]
 const llCredit=k=>['«'+words.find(w=>w[5]===k)[1]+'» · '+files[k].split(')-')[1].split('-')[0].replace(' (DERDAKI ILIAS',' (DERDAKI ILIAS)'),'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(files[k].replaceAll(' ','_'))]
 const sourceTabs={
- history:['Historia y mapa',()=>sourceLinks(refs.slice(0,15).concat(staySources,historySources))],
+ history:['Historia y mapa',()=>sourceLinks(refs.slice(0,15).concat(historySources))],
  culture:['Cultura',()=>sourceLinks(cultureSources)],
  images:['Imágenes',()=>photoCredits()],
  audio:['Audios',()=>`<p>Grabaciones de Peace Corps Morocco recortadas por expresión y palabras de Lingua Libre, con el crédito de cada hablante. Seis ejemplos combinan fragmentos, por lo que cambia la voz. Los audios se han convertido a MP3 y se ha ajustado el volumen. Las adaptaciones de Lingua Libre conservan la licencia CC BY-SA 4.0.</p>
@@ -690,3 +687,9 @@ function restoreView(){
 }
 history.scrollRestoration='manual'
 restoreView()
+
+// En la web publicada, el navegador guarda la guía completa para usarla sin conexión.
+if(location.protocol==='https:'||location.hostname==='localhost'){
+ const first=!navigator.serviceWorker?.controller
+ navigator.serviceWorker?.register('service-worker.js').then(()=>navigator.serviceWorker.ready).then(()=>{if(first)toast('Listo. Ya puedes usar la guía sin conexión.')}).catch(()=>toast('No se ha podido guardar la guía. Vuelve a abrirla con conexión.'))
+}
