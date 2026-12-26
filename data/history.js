@@ -4,9 +4,9 @@ const periods=[
     city:'Volubilis', person:'Idrís I', event:'Cruce del Estrecho (711)',
     scene:'haouz',
     intro:'Antes de que existiera Marrakech, Aghmat ya era un centro comercial al pie del Atlas. Por allí pasaban las rutas entre el sur y la llanura del Haouz.',
-    story:'En el norte de África vivían pueblos amaziges mucho antes del islam. En Volubilis, cerca de la actual Mequinez, se conservan mosaicos de una ciudad que prosperó bajo Roma. En el sur, Marrakech acabaría atrayendo el comercio que hasta entonces pasaba por Aghmat.',
-    religion:'La expansión del islam llegó al Magreb occidental entre los siglos VII y VIII. Convertirse al islam y empezar a hablar árabe fueron procesos distintos, de ritmos muy desiguales. Muchas comunidades musulmanas mantuvieron sus lenguas amaziges. A finales del VIII, Idrís I se estableció en la antigua Volubilis. Con los idrisíes empezó a crecer Fez.',
-    peninsula:'En 711, fuerzas en las que había muchos amaziges cruzaron el Estrecho al mando de Tariq ibn Ziyad. Al-Ándalus designa los territorios de la península ibérica bajo poder musulmán. Sus fronteras cambiaron durante casi ocho siglos. El nombre no equivale a la Andalucía actual.',
+    story:'En el norte de África vivían pueblos <i>amaziges</i> mucho antes del islam. En Volubilis, cerca de la actual Mequinez, se conservan mosaicos de una ciudad que prosperó bajo Roma. En el sur, Marrakech acabaría atrayendo el comercio que hasta entonces pasaba por Aghmat.',
+    religion:'La expansión del islam llegó al Magreb occidental entre los siglos VII y VIII. Convertirse al islam y empezar a hablar árabe fueron procesos distintos, de ritmos muy desiguales. Muchas comunidades musulmanas mantuvieron sus lenguas <i>amaziges</i>. A finales del VIII, Idrís I se estableció en la antigua Volubilis. Con los idrisíes empezó a crecer Fez.',
+    peninsula:'En 711, fuerzas en las que había muchos <i>amaziges</i> cruzaron el Estrecho al mando de Tariq ibn Ziyad. Al-Ándalus designa los territorios de la península ibérica bajo poder musulmán. Sus fronteras cambiaron durante casi ocho siglos. El nombre no equivale a la Andalucía actual.',
     sites:['agafay','plaza']
   },
   {
@@ -14,7 +14,7 @@ const periods=[
     city:'Marrakech', person:'Yusuf ibn Tasufín', event:'Victoria en Zalaca (1086)',
     scene:'murallas',
     intro:'Los almorávides fundaron Marrakech en la ruta entre el Sáhara y las ciudades del norte. Una generación después, gobernaban también al otro lado del Estrecho.',
-    story:'El movimiento almorávide nació entre grupos amaziges sanhaya del Sáhara occidental. Abu Bakr ibn Umar y Yusuf ibn Tasufín están ligados a la fundación de la ciudad. Los historiadores discrepan sobre el año exacto. Bajo Alí ibn Yusuf se levantaron murallas y se mejoró el abastecimiento de agua. Una corte, sus tropas y sus mercados la necesitaban todo el año. El río de la ciudad, el Issil, bordea Marrakech por el este y desemboca en el Tensift, al norte. Suele bajar casi seco y crece de golpe cuando llueve en el Atlas.',
+    story:'El movimiento almorávide nació entre grupos <i>amaziges</i> sanhaya del Sáhara occidental. Abu Bakr ibn Umar y Yusuf ibn Tasufín están ligados a la fundación de la ciudad. Los historiadores discrepan sobre el año exacto. Bajo Alí ibn Yusuf se levantaron murallas y se mejoró el abastecimiento de agua. Una corte, sus tropas y sus mercados la necesitaban todo el año. El río de la ciudad, el Issil, bordea Marrakech por el este y desemboca en el Tensift, al norte. Suele bajar casi seco y crece de golpe cuando llueve en el Atlas.',
     religion:'Sus gobernantes dieron mucho peso a los juristas de la escuela malikí del islam suní. Cerca de la actual mezquita de Ben Youssef, la Qubba cubría una fuente para las abluciones. Es una pista material de cómo una obligación religiosa organizaba las obras públicas y la vida cotidiana.',
     peninsula:'En 1085 Alfonso VI tomó Toledo. Varios reyes de taifas pidieron ayuda a Yusuf, que cruzó el Estrecho y venció en Zalaca, cerca de Badajoz, en 1086. Después incorporó a su imperio gran parte de aquellas taifas. El poeta y rey de Sevilla al-Mutámid acabó desterrado en Aghmat, a un viaje corto de Marrakech.',
     sites:['qubba','ben','wall']
@@ -76,7 +76,7 @@ const periods=[
     intro:'Rabat es la capital política. En Marrakech, los narradores de Jemaa el Fna siguen reuniendo al público en torno a las historias que cuentan en la plaza.',
     story:'Francia y España reconocieron la independencia de Marruecos en 1956. Casablanca se consolidó como gran centro económico. La Medina de Marrakech entró en la Lista del Patrimonio Mundial en 1985. La UNESCO también reconoce la cultura viva de la plaza, mantenida por artistas, comerciantes y espectadores.',
     religion:'Mohamed VI subió al trono en 1999. La Constitución de 2011 reconoce el islam como religión del Estado y al rey como jefe del Estado y comendador de los creyentes. El Gobierno ejerce el poder ejecutivo y el Parlamento tiene dos cámaras. En la práctica cotidiana hay muchas maneras de vivir la religión. La llamada a la oración marca momentos del día y la oración comunitaria del viernes tiene especial importancia.',
-    peninsula:'El árabe y el amazig son oficiales. En la calle escucharéis <i>darija</i>, el árabe marroquí cotidiano, y también lenguas amaziges y francés. El español tiene mayor presencia en el norte. Las familias, los intercambios y las migraciones siguen conectando las dos orillas.',
+    peninsula:'El árabe y el <i>amazig</i> son oficiales. En la calle escucharéis <i>darija</i>, el árabe marroquí cotidiano, y también lenguas <i>amaziges</i> y francés. El español tiene mayor presencia en el norte. Las familias, los intercambios y las migraciones siguen conectando las dos orillas.',
     sites:['plaza','souk','especias','fotos','riad']
   }
 ]

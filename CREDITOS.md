@@ -33,6 +33,7 @@
 - [Turismo de Marrakech · Teléfonos útiles](https://visitmarrakech.com/en/planification/infos-numeros-utiles/)
 - [Banco Mundial · Indicadores de Marruecos y España, 2025](https://data.worldbank.org/?locations=MA-ES)
 - [Office des Changes · Informe anual de comercio exterior 2025](https://www.oc.gov.ma/sites/default/files/2026-10/Rapport%20Annuel%20Commerce%20Ext%C3%A9rieur%202025_0.pdf)
+- [USGS · Reservas de fosfato, 2026](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-phosphate.pdf)
 - [HCP · Cuenta satélite del turismo 2025](https://www.hcp.ma/Note-d-information-Compte-satellite-du-tourisme-de-2025_a4358.html)
 - [Tripplo · Noches de hotel en Marrakech, 2025](https://www.tripplo.com/fr/blog/tourisme-au-maroc-statistiques-chiffres-et-tendances)
 - [Wikipedia · Turismo en Marruecos](https://en.wikipedia.org/wiki/Tourism_in_Morocco)

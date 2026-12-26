@@ -66,11 +66,12 @@ function bars(rows,note){
  return `<div class="bars" role="group" aria-label="${note}">${rows.map(([label,value,text])=>`
   <div class="bar-row"><span>${label}</span><b>${text}</b><i style="width:${(value/max*100).toFixed(1)}%"></i></div>`).join('')}</div>`
 }
-const economyView=()=>`<section class="economy fade">${[economy.income,...economy.topics].map(([title,body,rows,note])=>`
-  <article class="topic"><h2>${title}</h2><div>${p(body)}${rows?bars(rows,note):''}</div></article>`).join('')}</section>`
+const bullets=list=>`<ul>${list.map(item=>`<li>${item}</li>`).join('')}</ul>`
+const economyView=()=>`<section class="economy fade">${economy.map(({title,text,list,rows,note})=>`
+  <article class="topic"><h2>${title}</h2><div>${text?p(text):''}${list?bullets(list):''}${rows?bars(rows,note):''}</div></article>`).join('')}</section>`
 
 function safetyView(){
- const cautions=precautions.map(([title,body])=>`<article class="topic"><h2>${title}</h2>${Array.isArray(body)?`<ul>${body.map(x=>`<li>${x}</li>`).join('')}</ul>`:p(body)}</article>`).join('')
+ const cautions=precautions.map(([title,body])=>`<article class="topic"><h2>${title}</h2>${Array.isArray(body)?bullets(body):p(body)}</article>`).join('')
  root.innerHTML=`<div class="top"><h1>Precauciones</h1></div><section class="precautions fade">${cautions}</section>`
 }
 
@@ -107,7 +108,7 @@ function monument(id){
    <h3>${name}</h3>
    <small>${detail}</small>
    <p>${description}</p>
-   ${b(ico('pin',17)+'Ver en el mapa',"showPlace('"+id+"')",'map-link',`aria-label="Ver en el mapa · ${name}"`)}
+   ${b(ico('pin',17)+'Ver en el mapa',"showPlace('"+id+"')",'map-link',`aria-label="Ver en el mapa · ${plain(name)}"`)}
   </div>
  </article>`
 }
@@ -208,11 +209,12 @@ async function changeSlide(turn){
  while(slide.previousElementSibling?.matches('.era-slide'))slide.previousElementSibling.remove()
 }
 
-const groups={hola:'Saludos',zoco:'Compras',mesa:'Comida',calle:'Calle y taxi',riad:'En el riad',num:'Números',ayuda:'Pedir ayuda',fav:'Guardadas',all:'Todo'}
+const groups={hola:'Saludos',zoco:'Compras',mesa:'Comida',calle:'Calle y taxi',riad:'En el <i>riad</i>',num:'Números',ayuda:'Pedir ayuda',fav:'Guardadas',all:'Todo'}
 const player=new Audio()
 let saved=new Set(),slow=false,playing=-1,serial=0
 try{saved=new Set(JSON.parse(localStorage.getItem('darija-saved')||'[]'))}catch{}
-const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()
+const plain=s=>s.replace(/<[^>]*>/g,'')
+const normalize=s=>plain(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()
 const topics=['hola','zoco','mesa','calle','riad','num','ayuda']
 const firstWords=[0,1,4,5,11,12,120,14,18,19,21,22,121,122,123,29,42,44,48,125,54,56]
 // Las frases más útiles van primero; los números conservan su orden.
@@ -252,7 +254,7 @@ function languagesView(){
   </article>`).join('')
  const letters=sounds.map(([letter,text,i])=>`
   <li><strong>${letter}</strong><p>${text}</p>
-   <button class="example" onclick="hear(${i})" data-play="${i}" aria-label="Escuchar ${words[i][2]}, ${words[i][1]}">${ico('sound',16)}${words[i][2]}</button>
+   <button class="example" onclick="hear(${i})" data-play="${i}" aria-label="Escuchar ${words[i][2]}, ${plain(words[i][1])}">${ico('sound',16)}${words[i][2]}</button>
   </li>`).join('')
  root.innerHTML=`${languagesHead()}
   <div class="fade">
@@ -279,7 +281,7 @@ function topicsView(){
   return `<section class="topic-column">
    <h2>${groups[g]}</h2>
    ${list.slice(0,5).map(i=>sayButton(i)).join('')}
-   ${b('Ver las '+list.length+' frases'+ico('right',16),"showGroup('"+g+"')",'see-all',`aria-label="${groups[g]}: ver las ${list.length} frases"`)}
+   ${b('Ver las '+list.length+' frases'+ico('right',16),"showGroup('"+g+"')",'see-all',`aria-label="${plain(groups[g])}: ver las ${list.length} frases"`)}
   </section>`
  }).join('')
  root.innerHTML=`${languagesHead()}
@@ -353,7 +355,7 @@ function hear(i){
  player.play().catch(fail)
 }
 const coords=k=>[(places[k][3]+7.98924)*94700,(31.62582-places[k][2])*111200]
-const region={marr:['Marrakech',31.62582,-7.98924,0,1,'Capital de los almorávides y de los almohades, y más tarde de los saadíes. El Atlas queda al sur y el Atlántico, al oeste.'],agafay:['Agafay',31.48396,-8.19105,19,0,places.agafay[7]],fes:['Fez',34.06,-4.98,5,3,'Sede del poder idrisí y capital meriní. Al noreste de Marrakech, sus madrasas cuentan el auge de la ciudad como centro de enseñanza.'],mkn:['Mequinez',33.89,-5.55,5,5,'Mulay Ismaíl instaló su corte en esta ciudad del interior, al oeste de Fez. Cerca se encuentran las ruinas de Volubilis.'],rbt:['Rabat',34.02,-6.84,3,7,'La actual capital política conserva la torre Hasán, un alminar inacabado que pertenece al mismo ciclo de construcciones que la Koutoubia y la Giralda.'],casa:['Casablanca',33.59,-7.62,13,7,'Gran puerto y centro económico al norte de Marrakech. La costa atlántica ayuda a explicar el crecimiento de las ciudades del siglo XX.'],tet:['Tetuán',35.57,-5.37,5,6,'Muy cerca del Mediterráneo, fue sede de la administración del protectorado español en el norte.'],sev:['Sevilla',37.39,-5.99,26,2,'Sede andalusí de la corte almohade. La Giralda conserva el cuerpo del alminar de su gran mezquita.'],cor:['Córdoba',37.88,-4.78,4,1,'En Córdoba se fabricó en el siglo XII un minbar de madera y marquetería para Marrakech. El púlpito sobrevivió al cambio de dinastía.'],gra:['Granada',37.18,-3.6,6,3,'El emirato nazarí mantuvo contactos con los meriníes. Su caída en 1492 alteró la vida de numerosas familias a ambas orillas del Estrecho.'],ess:['Esauira',31.51,-9.77,18,5,'Puerto atlántico al oeste de Marrakech. Su desarrollo en época alauí conectó el comercio interior con nuevas rutas marítimas.'],uar:['Uarzazat',30.92,-6.91,18,0,'Al sureste, al otro lado del Alto Atlas. La carretera desde Marrakech cruza el paso de Tizi n’Tichka.']}
+const region={marr:['Marrakech',31.62582,-7.98924,0,1,'Capital de los almorávides y de los almohades, y más tarde de los saadíes. El Atlas queda al sur y el Atlántico, al oeste.'],agafay:['Agafay',31.48396,-8.19105,19,0,places.agafay[7]],fes:['Fez',34.06,-4.98,5,3,'Sede del poder idrisí y capital meriní. Al noreste de Marrakech, sus madrasas cuentan el auge de la ciudad como centro de enseñanza.'],mkn:['Mequinez',33.89,-5.55,5,5,'Mulay Ismaíl instaló su corte en esta ciudad del interior, al oeste de Fez. Cerca se encuentran las ruinas de Volubilis.'],rbt:['Rabat',34.02,-6.84,3,7,'La actual capital política conserva la torre Hasán, un alminar inacabado que pertenece al mismo ciclo de construcciones que la Koutoubia y la Giralda.'],casa:['Casablanca',33.59,-7.62,13,7,'Gran puerto y centro económico al norte de Marrakech. La costa atlántica ayuda a explicar el crecimiento de las ciudades del siglo XX.'],tet:['Tetuán',35.57,-5.37,5,6,'Muy cerca del Mediterráneo, fue sede de la administración del protectorado español en el norte.'],sev:['Sevilla',37.39,-5.99,26,2,'Sede andalusí de la corte almohade. La Giralda conserva el cuerpo del alminar de su gran mezquita.'],cor:['Córdoba',37.88,-4.78,4,1,'En Córdoba se fabricó en el siglo XII un <i>minbar</i> de madera y marquetería para Marrakech. El púlpito sobrevivió al cambio de dinastía.'],gra:['Granada',37.18,-3.6,6,3,'El emirato nazarí mantuvo contactos con los meriníes. Su caída en 1492 alteró la vida de numerosas familias a ambas orillas del Estrecho.'],ess:['Esauira',31.51,-9.77,18,5,'Puerto atlántico al oeste de Marrakech. Su desarrollo en época alauí conectó el comercio interior con nuevas rutas marítimas.'],uar:['Uarzazat',30.92,-6.91,18,0,'Al sureste, al otro lado del Alto Atlas. La carretera desde Marrakech cruza el paso de Tizi n’Tichka.']}
 let area='marr'
 // Sitúa el lugar en la línea temporal de Historia.
 const epochMark=e=>`<div class="epoch">
@@ -472,7 +474,7 @@ function mapView(){
    const [x,y]=coords(k),[u,l]=coords('riad'),d=Math.hypot(x-u,y-l)
    const dir=['norte','noreste','este','sureste','sur','suroeste','oeste','noroeste'][(8+Math.round(Math.atan2(x-u,l-y)*4/Math.PI))%8]
    const where=k==='riad'?place[9]:
-    'A unos '+(d>=1000?(d/1000).toFixed(1).replace('.',',')+' km':Math.round(d/10)*10+' m')+' al '+dir+' del riad en línea recta'
+    'A unos '+(d>=1000?(d/1000).toFixed(1).replace('.',',')+' km':Math.round(d/10)*10+' m')+' al '+dir+' del <i>riad</i> en línea recta'
    html=`<img class="placepic" src="${imageURL(place[4])}" alt="${photos[place[4]]?.title||'Recreación de un patio de riad'}">
     ${cap(place[6])}<h3>${place[0]}</h3>${small(where)}${p(place[7])}${epochMark(place[5])}`
   }
@@ -491,7 +493,7 @@ function mapView(){
  }
  pins.innerHTML=rank.filter(k=>items.includes(k)).map(k=>{
   const name=regionMode?region[k][0]:places[k][1]
-  return `<button type="button" class="pin ${side[k]||''}" data-k="${k}" aria-label="${(regionMode?region:places)[k][0]}" aria-pressed="${k===focus}">
+  return `<button type="button" class="pin ${side[k]||''}" data-k="${k}" aria-label="${plain((regionMode?region:places)[k][0])}" aria-pressed="${k===focus}">
    <span>${regionMode?'':img(places[k][4])}${name}</span>
   </button>`
  }).join('')
