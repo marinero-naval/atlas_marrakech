@@ -208,6 +208,7 @@ dialog{border:none;background:var(--cream);padding:0;color:var(--ink);width:min(
 .tabs{width:fit-content}
 .top .tabs button{padding:8px 26px;color:var(--soft)}
 .top .tabs .on{color:var(--red)}
+.top .tabs svg{overflow:visible}
 .lead{margin:14px 0 0;font-size:clamp(17px,1.25vw,20px);color:#3d3d3a}
 .block{border-top:1px solid var(--line);padding:36px 0 44px}
 .languages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 16px}
@@ -332,25 +333,16 @@ dialog{border:none;background:var(--cream);padding:0;color:var(--ink);width:min(
 ::view-transition{pointer-events:none}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.4s;animation-timing-function:ease-in-out}
 .tabs-top{display:flex;justify-content:center}
-.precautions{max-width:460px;margin:0 auto;padding-top:30px}
-.cautions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.caution{height:96px;padding:0;border-radius:15px;background:var(--sand)}
-.caution svg{width:62px;height:62px;overflow:visible}
+.precautions{display:grid;gap:30px;max-width:720px;margin:0 auto;padding-top:34px}
+.caution{display:grid;grid-template-columns:56px 1fr;gap:28px;align-items:center}
+.caution svg{width:56px;height:56px;overflow:visible}
 .caution .spot{fill:#e5a68b}
 .caution .line{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.caution path{transition:fill .18s,stroke .18s}
-.caution:hover{background:#e8e4d9}
-.caution.on{background:var(--slate)}
-.caution.on .spot{fill:var(--clay)}
-.caution.on .line{stroke:var(--cream)}
-#caution-text{padding-top:28px}
-#caution-text p,#caution-text ul{margin:0;color:#3d3d3a;font-size:clamp(17px,1.4vw,20px);line-height:1.6}
-#caution-text ul{padding-left:20px}
+.caution p,.caution ul{margin:0;color:#3d3d3a;font-size:clamp(17px,1.25vw,19px);line-height:1.55}
+.caution ul{padding-left:20px}
 @media(max-width:700px){
- .precautions{padding-top:18px;max-width:310px}
- .cautions{gap:9px}
- .caution{height:78px;border-radius:13px}
- .caution svg{width:52px;height:52px}
- #caution-text{padding-top:22px}
+ .precautions{gap:26px;padding-top:24px}
+ .caution{grid-template-columns:46px 1fr;gap:18px}
+ .caution svg{width:46px;height:46px}
 }
 @media(max-width:700px){.top .tabs button{padding:7px 24px}}

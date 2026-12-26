@@ -10,7 +10,7 @@ const paths={
  up:'M4 16L12 8L20 16',
  person:'M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7ZM4 21V19Q4 14 12 14Q20 14 20 19V21Z',
  flag:'M5 22V3M5 4C10 0 15 8 21 4V15C15 19 10 11 5 15',
- lute:'M14.5 9.5Q17 14 13.5 18Q10 21.5 6 20Q2.5 18 3.5 14Q5 9.5 9.5 8.5Q12 8 14.5 9.5ZM14.5 9.5L20 4M18.3 2.3L21.7 5.7M10.7 14.3A1.7 1.7 0 1 1 7.3 14.3A1.7 1.7 0 1 1 10.7 14.3Z',
+ hand:'M10.6 11V3.4A1.4 1.4 0 0 1 13.4 3.4V11M10.6 5.6A1.4 1.4 0 0 0 7.8 5.6V12.3Q7.6 14 6.2 13Q5 11.8 3.6 12.4Q2.4 13.2 3.4 14.6L6.5 18.8Q9 22 12 22Q15 22 17.5 18.8L20.6 14.6Q21.6 13.2 20.4 12.4Q19 11.8 17.8 13Q16.4 14 16.2 12.3V5.6A1.4 1.4 0 0 0 13.4 5.6M13.7 16.4A1.7 1.7 0 1 1 10.3 16.4A1.7 1.7 0 1 1 13.7 16.4Z',
  plate:'M17.2 12A5.4 5.4 0 1 1 6.4 12A5.4 5.4 0 1 1 17.2 12ZM13.6 12A1.8 1.8 0 1 1 10 12A1.8 1.8 0 1 1 13.6 12ZM0.6 4V7.5Q0.6 10 2.4 10Q4.2 10 4.2 7.5V4M2.4 10V20M20.4 20V4Q23.4 7 23.2 13H20.4',
  money:'M2 6H22V18H2ZM15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12ZM5.5 12V12.1M18.5 12V12.1',
  talk:'M10 10.5A3 3 0 1 1 4 10.5A3 3 0 1 1 10 10.5ZM1.5 21V20Q1.5 16 7 16Q12.5 16 12.5 20V21M12.5 3H22.5V10H18L15 13V10H12.5ZM15.7 6.5H19.3',
@@ -18,7 +18,7 @@ const paths={
  map:'M3 5L9 3L15 5L21 3V19L15 21L9 19L3 21ZM9 3V19M15 5V21',fav:'M5 21V4Q5 3 6 3H18Q19 3 19 4V21L12 16Z',sound:'M3 9H7L12 5V19L7 15H3ZM16 9Q19 12 16 15M19 6Q25 12 19 18',info:'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12ZM12 11V17M12 7V7.2',save:'M12 3V15L7 10M12 15L17 10M3 15V20H21V15',ok:'M4 13L10 19L21 5',x:'M5 5L19 19M5 19L19 5',search:'M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10ZM16 16L22 22',view:'M3 9V3H9M15 3H21V9M21 15V21H15M3 15V21H9',pin:'M12 22S4 14 4 9A8 8 0 0 1 20 9C20 14 12 22 12 22ZM15 9A3 3 0 1 1 9 9A3 3 0 1 1 15 9',locate:'M20 12A8 8 0 1 1 4 12A8 8 0 1 1 20 12ZM12 2V6M12 18V22M2 12H6M18 12H22M12 12H12.2'}
 function ico(k,w=21,fill=false){return '<svg aria-hidden="true" width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="'+(fill?'currentColor':'none')+'" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="'+paths[k]+'"/></svg>'}
 const b=(s,fn,cl='',attrs='')=>'<button class="'+cl+'" onclick="'+fn+'" '+attrs+'>'+s+'</button>',cap=s=>'<div class="caps">'+s+'</div>',img=(i,alt='')=>'<img alt="'+alt+'" src="'+imageURL(i)+'">',p=s=>'<p>'+s+'</p>',small=s=>'<div class="small">'+s+'</div>'
-let epoch=2,site='riad',scope=0,group='',search='',langTab='general',cultureTab='customs',page='map',caution=-1,tipTimer,stopMap=()=>{},redrawMap=()=>{},afterClose=null
+let epoch=2,site='riad',scope=0,group='',search='',langTab='general',cultureTab='customs',page='map',tipTimer,stopMap=()=>{},redrawMap=()=>{},afterClose=null
 function toast(s){clearTimeout(tipTimer);$('#msg').textContent=s;tipTimer=setTimeout(()=>$('#msg').textContent='',3800)}
 function pop(title,html,big=false){dlg.className=big?'big':'';dlg.innerHTML='<div class="bar dtop"><h3 id="dialog-title">'+title+'</h3>'+b(ico('x'),'dlg.close()','','aria-label="Cerrar"')+'</div>'+html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 dlg.onclose=()=>{stopSound();if(afterClose){afterClose();afterClose=null}}
@@ -29,7 +29,6 @@ for(const button of $$('#nav button')){
  button.innerHTML=ico(navIcons[button.dataset.page],25)
  button.onclick=()=>{
   if(button.dataset.page==='culture')cultureTab='customs'
-  if(button.dataset.page==='safety')caution=-1
   if(button.dataset.page==='words'){langTab='general';group='';search=''}
   go(button.dataset.page)
  }
@@ -75,7 +74,7 @@ function show(next){
  window.scrollTo(0,0)
 }
 
-const cultureTabs=[['customs','Costumbres','lute'],['food','Gastronomía','plate'],['economy','Economía','money']]
+const cultureTabs=[['customs','Costumbres','hand'],['food','Gastronomía','plate'],['economy','Economía','money']]
 const languageTabs=[['general','Información general','info'],['words','Palabras y expresiones','talk']]
 // Menú de iconos. El nombre de cada opción queda para los lectores de pantalla.
 const iconTabs=(tabs,current,action)=>`<div class="mode tabs">${tabs.map(([tab,label,icon])=>
@@ -101,26 +100,13 @@ const bullets=list=>`<ul>${list.map(item=>`<li>${item}</li>`).join('')}</ul>`
 const economyView=()=>`<section class="economy fade">${economy.map(({title,text,rows,note,after,list})=>`
   <article class="topic"><h2>${title}</h2><div>${text?p(text):''}${rows?bars(rows,note):''}${after?p(after):''}${list?bullets(list):''}</div></article>`).join('')}</section>`
 
-// Cada precaución es un icono. Al pulsarlo se abre su descripción y, si se repite, se cierra.
+// Una fila por precaución, con el icono a la izquierda y la descripción a la derecha.
 function safetyView(){
- const tiles=precautions.map(([title,icon],i)=>
-  b(`<svg aria-hidden="true" viewBox="0 0 48 48"><path class="spot" d="${cautionIcons[icon][0]}"/><path class="line" d="${cautionIcons[icon][1]}"/></svg>`,
-   'openCaution('+i+')','caution',`aria-label="${title}" title="${title}" aria-controls="caution-text"`)).join('')
  root.innerHTML=`<h1 class="unseen">Precauciones</h1>
-  <section class="precautions fade"><div class="cautions">${tiles}</div><div id="caution-text" aria-live="polite"></div></section>`
- showCaution()
-}
-function openCaution(i){
- caution=caution===i?-1:i
- showCaution()
-}
-function showCaution(){
- $$('.caution').forEach((tile,i)=>{
-  tile.classList.toggle('on',i===caution)
-  tile.setAttribute('aria-expanded',i===caution)
- })
- const body=precautions[caution]?.[2]
- $('#caution-text').innerHTML=body?`<div class="fade">${Array.isArray(body)?bullets(body):p(body)}</div>`:''
+  <section class="precautions fade">${precautions.map(([title,icon,body])=>`
+   <article class="caution"><h2 class="unseen">${title}</h2>
+    <svg aria-hidden="true" viewBox="0 0 48 48"><path class="spot" d="${cautionIcons[icon][0]}"/><path class="line" d="${cautionIcons[icon][1]}"/></svg>
+    ${Array.isArray(body)?bullets(body):p(body)}</article>`).join('')}</section>`
 }
 
 const historyTopics=[
@@ -701,13 +687,12 @@ function changeScope(n){scope=n;if(n===2)area='marr';if(n===0&&!['riad','plaza',
 document.fonts.load('500 16px Figtree').then(()=>redrawMap())
 // Al recargar se vuelve a la misma sección y al mismo punto. En una ventana nueva se empieza por el mapa.
 window.addEventListener('pagehide',()=>{
- try{sessionStorage.setItem('atlas-view',JSON.stringify({page,epoch,site,scope,area,langTab,cultureTab,caution,group,search,top:scrollY}))}catch{}
+ try{sessionStorage.setItem('atlas-view',JSON.stringify({page,epoch,site,scope,area,langTab,cultureTab,group,search,top:scrollY}))}catch{}
 })
 function restoreView(){
  let view={}
  try{view=JSON.parse(sessionStorage.getItem('atlas-view'))||{}}catch{}
  if(periods[view.epoch])epoch=view.epoch
- if(precautions[view.caution])caution=view.caution
  if(places[view.site])site=view.site
  if([0,1,2].includes(view.scope))scope=view.scope
  if(region[view.area])area=view.area
