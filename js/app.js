@@ -7,8 +7,6 @@ const paths={
  speech:'M3 4H15V13H8L4 16.5V13H3ZM18 9H21V18H20V21.5L16 18H10V16',
  left:'M20 12H4M11 5L4 12L11 19',
  right:'M4 12H20M13 5L20 12L13 19',
- prev:'M15.5 4L7.5 12L15.5 20',
- next:'M8.5 4L16.5 12L8.5 20',
  up:'M4 16L12 8L20 16',
  person:'M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7ZM4 21V19Q4 14 12 14Q20 14 20 19V21Z',
  flag:'M5 22V3M5 4C10 0 15 8 21 4V15C15 19 10 11 5 15',
@@ -75,7 +73,7 @@ function show(next){
 const cultureTabs=[['customs','Costumbres'],['food','Gastronomía'],['economy','Economía']]
 function showCultureTab(tab){cultureTab=tab;go('culture')}
 function cultureView(){
- const head=`<div class="top"><h1>Cultura</h1>
+ const head=`<div class="top tabs-top"><h1 class="unseen">Cultura</h1>
   <div class="mode tabs">${cultureTabs.map(([tab,label])=>
    b(label,"showCultureTab('"+tab+"')",cultureTab===tab?'on':'',`aria-pressed="${cultureTab===tab}"`)).join('')}</div>
  </div>`
@@ -97,7 +95,7 @@ const economyView=()=>`<section class="economy fade">${economy.map(({title,text,
 
 function safetyView(){
  const cautions=precautions.map(([title,body])=>`<article class="topic"><h2>${title}</h2>${Array.isArray(body)?bullets(body):p(body)}</article>`).join('')
- root.innerHTML=`<div class="top"><h1>Precauciones</h1></div><section class="precautions fade">${cautions}</section>`
+ root.innerHTML=`<div class="top centered"><h1>Precauciones</h1></div><section class="precautions fade">${cautions}</section>`
 }
 
 const historyTopics=[
@@ -110,10 +108,6 @@ const historyFacts=[
  ['person','Persona clave','person'],
  ['event','Hito clave','flag']
 ]
-
-function eraArrow(step){
- return b(ico(step<0?'prev':'next',30),'setEra(epoch+('+step+'))','era-arrow','data-step="'+step+'"')
-}
 
 function timeline(){
  const buttons=periods.map((era,i)=>b(
@@ -166,7 +160,6 @@ function historyView(){
     </div>`).join('')}
    </div>
    ${timeline()}
-   ${eraArrow(-1)}${eraArrow(1)}
   </div>
   <div class="era-body">${eraContent()}</div>
   <footer class="era-end">${b(ico('up',30),'backToTop()','to-top','aria-label="Volver arriba" title="Volver arriba"')}</footer>
@@ -180,12 +173,6 @@ function refreshTimeline(){
   if(i===epoch)button.setAttribute('aria-current','step')
   else button.removeAttribute('aria-current')
  })
- for(const arrow of $$('.era-arrow')){
-  const step=+arrow.dataset.step,target=periods[epoch+step]
-  arrow.disabled=!target
-  arrow.title=(step<0?'Época anterior':'Época siguiente')+(target?' · '+target.short:'')
-  arrow.setAttribute('aria-label',arrow.title)
- }
  // Las portadas vecinas se cargan por adelantado.
  for(const era of [periods[epoch-1],periods[epoch+1]])if(era)new Image().src=coverURL(era.scene)
 }
@@ -206,12 +193,10 @@ function backToTop(){window.scrollTo({top:0,behavior:calm()?'auto':'smooth'})}
 async function setEra(i){
  if(!periods[i]||i===epoch)return
  epoch=i
- const turn=++eraTurn,body=$('.era-body'),focused=document.activeElement
- const keyboard=focused.matches('button:focus-visible')
+ const turn=++eraTurn,body=$('.era-body')
  refreshTimeline()
  centerEra(true)
  $$('.era-intro').forEach((intro,n)=>intro.classList.toggle('on',n===epoch))
- if(keyboard&&focused.disabled)$('.rail [aria-current]').focus({preventScroll:true})
  changeSlide(turn)
  // Se conserva la altura durante el cambio para que la página no salte.
  body.style.minHeight=body.offsetHeight+'px'
@@ -284,8 +269,8 @@ function dictionary(){
  else topicsView()
 }
 
-const languagesHead=()=>`<div class="top"><h1>Idiomas</h1>
-  <div class="mode tabs">${[['general','General'],['words','Palabras y expresiones']].map(([tab,label])=>
+const languagesHead=()=>`<div class="top tabs-top"><h1 class="unseen">Idiomas</h1>
+  <div class="mode tabs">${[['general','Información general'],['words','Palabras y expresiones']].map(([tab,label])=>
    b(label,"showLangTab('"+tab+"')",langTab===tab?'on':'',`aria-pressed="${langTab===tab}"`)).join('')}</div>
  </div>`
 
@@ -302,7 +287,7 @@ function languagesView(){
   </li>`).join('')
  root.innerHTML=`${languagesHead()}
   <div class="fade">
-   <section class="block"><h2>Las lenguas de Marrakech</h2>
+   <section class="block"><h2>Idiomas en Marrakech</h2>
     <p class="lead">Aquí es normal cambiar de lengua en mitad de una conversación. Casi todo el mundo habla <i>darija</i>, y unas pocas palabras vuestras se agradecen.</p>
     <div class="languages">${spoken}</div>
     <p class="small">Censo de Marruecos de 2024. Los datos de lectura y escritura se refieren a la población alfabetizada de 10 años o más.</p>

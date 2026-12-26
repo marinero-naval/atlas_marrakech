@@ -31,20 +31,13 @@
             linear-gradient(90deg,rgba(20,20,19,.8),rgba(20,20,19,.58) 36%,transparent 78%)
 }
 .era-intros{display:grid;align-items:center;margin-block:auto}
-.era-intro{grid-area:1/1;padding:clamp(42px,4.2vw,72px) 5% 32px;opacity:0;visibility:hidden;transition:opacity .28s ease-in,visibility 0s .28s}
+.era-intro{grid-area:1/1;padding:clamp(42px,4.2vw,72px) 3.5% 32px;opacity:0;visibility:hidden;transition:opacity .28s ease-in,visibility 0s .28s}
 .era-intro.on{opacity:1;visibility:visible;transition:opacity .6s .28s ease-out,visibility 0s .28s}
 .era-year{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:15px;font-weight:600}
 .era-year::before{content:"";width:34px;height:1px;background:currentColor}
 .era-intro h1{font-size:clamp(46px,4.8vw,72px);margin:10px 0 16px}
 .era-intro p{font-size:clamp(17px,1.34vw,21px);line-height:1.55;max-width:min(49%,48ch);margin:0}
 .timeline{padding:0 0 24px}
-.era-arrow{
- position:absolute;top:calc(50% - 46px);width:46px;height:64px;padding:0;
- color:white;filter:drop-shadow(0 1px 3px #0009)
-}
-.era-arrow[data-step="-1"]{left:4px}
-.era-arrow[data-step="1"]{right:4px}
-.era-arrow:hover{color:var(--gold);background:none}
 .rail{
  container-type:inline-size;position:relative;display:flex;overflow-x:auto;scrollbar-width:none;
  overscroll-behavior-x:contain;scroll-snap-type:x mandatory
@@ -153,15 +146,12 @@
  .history{margin-top:14px}
  .era-cover{min-height:385px;border-radius:12px}
  .era-cover::before{background:linear-gradient(0deg,#141413f7,rgba(20,20,19,.6) 55%,#14141322),linear-gradient(90deg,#1414137a,transparent)}
- .era-intro{padding:64px 38px 25px}
+ .era-intro{padding:64px 5% 25px}
  .era-intro h1{font-size:clamp(37px,11vw,60px);margin:9px 0 12px}
  .era-intro p{max-width:42ch;font-size:16px;line-height:1.48}
  .era-year{font-size:13px;gap:8px}
  .era-year::before{width:25px}
  .timeline{padding-bottom:17px}
- .era-arrow{width:34px}
- .era-arrow[data-step="-1"]{left:0}
- .era-arrow[data-step="1"]{right:0}
  .facts{padding:23px 0;grid-template-columns:.94fr 1.08fr 1.18fr}
  .facts>div,.facts>div+div{padding:0 5px}
  .facts dt{font-size:12px}
@@ -215,7 +205,7 @@ dialog{border:none;background:var(--cream);padding:0;color:var(--ink);width:min(
 }
 
 /* Idiomas */
-.tabs{width:fit-content;margin-top:20px}
+.tabs{width:fit-content}
 .tabs button{font-size:15px}
 .lead{margin:14px 0 0;font-size:clamp(17px,1.25vw,20px);color:#3d3d3a}
 .block{border-top:1px solid var(--line);padding:36px 0 44px}
@@ -330,9 +320,9 @@ dialog{border:none;background:var(--cream);padding:0;color:var(--ink);width:min(
 @media(max-width:700px){body{padding-bottom:env(safe-area-inset-bottom)}.shell{width:91%}.brand{font-size:22px;gap:8px}.brand svg{width:23px}.top{padding:19px 0 17px;gap:8px;flex-wrap:wrap}.top h1{font-size:35px}.top .mode button{font-size:13px;padding:7px 11px}.mode{padding:3px}.more{grid-template-columns:1fr}.more h2{margin-top:15px}.maplayout{display:block;height:auto}.viewport{height:54svh;min-height:380px}.mapaside{margin-top:14px;padding:0;overflow:visible}.placepic{display:none}.mapaside h3{font-size:24px}.attr{font-size:10px}.zoom{top:8px;right:8px}.filter{scrollbar-width:none;margin-right:-4.9%;padding-right:18px}.chip{font-size:14px;padding:9px 14px}.find{padding:0 12px;gap:7px}.find input{font-size:16px;padding:12px 0}.findrow{margin-bottom:14px}.dictbar{gap:3px}.phrase .ar{max-width:27%;line-height:1.36;font-size:18px}.fav{width:28px}.inside{padding:17px}.small{font-size:14px}.dtop{padding:10px 13px}.dtop h3{font-size:20px}.compact{display:inline}#msg{bottom:calc(24px + env(safe-area-inset-bottom))}.phrasegrid{padding-bottom:10px}.hiddenSmall{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:520px){.dictbar{flex-wrap:wrap;row-gap:7px}.dictbar .outline{padding:8px 9px;font-size:13px}.dictbar .small{font-size:12px}.dictbar .mode button{padding:7px 8px;font-size:13px}}
-@media(max-width:700px){.top .tabs{margin-inline:auto}}
 /* Sin línea separadora justo debajo del título. */
 .block:first-child,.precautions .topic:first-child{border-top:0;padding-top:12px}
 .era-cover,.era-cover button{touch-action:pan-y pinch-zoom}
 ::view-transition{pointer-events:none}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.4s;animation-timing-function:ease-in-out}
+.tabs-top,.centered{display:flex;justify-content:center}
