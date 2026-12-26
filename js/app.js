@@ -49,7 +49,9 @@ function cultureView(){
   <article class="storycard">
    ${img(i,photos[i].title)}<h2>${title}</h2>${p(body)}
   </article>`).join('')
- root.innerHTML=`<div class="top"><h1>Vida cotidiana</h1></div><div class="more fade">${stories}</div>`
+ const cautions=precautions.map(([title,body])=>`<article class="topic"><h3>${title}</h3>${p(body)}</article>`).join('')
+ root.innerHTML=`<div class="top"><h1>Vida cotidiana</h1></div><div class="more fade">${stories}</div>
+ <section class="precautions fade"><h2>Precauciones</h2>${cautions}</section>`
 }
 
 const historyTopics=[
@@ -638,7 +640,10 @@ const historySources=[
 const cultureSources=[
  ['Alto Comisionado de Planificación · Censo de 2024','https://www.hcp.ma/Chiffres-cles-du-RGPH-2024_a4036.html'],
  ['UNESCO · Gnawa','https://ich.unesco.org/en/RL/gnawa-01170'],
- ['Lonely Planet · El <i>hammam</i> en Marrakech','https://www.lonelyplanet.com/articles/how-to-hammam-tips-tricks-marrakesh-best-spas']
+ ['Lonely Planet · El <i>hammam</i> en Marrakech','https://www.lonelyplanet.com/articles/how-to-hammam-tips-tricks-marrakesh-best-spas'],
+ ['Gobierno británico · Seguridad en Marruecos','https://www.gov.uk/foreign-travel-advice/morocco/safety-and-security'],
+ ['Gobierno británico · Teléfonos de emergencia','https://www.gov.uk/foreign-travel-advice/morocco/getting-help'],
+ ['Turismo de Marrakech · Teléfonos útiles','https://visitmarrakech.com/en/planification/infos-numeros-utiles/']
 ]
 const llCredit=k=>['«'+words.find(w=>w[5]===k)[1]+'» · '+files[k].split(')-')[1].split('-')[0].replace(' (DERDAKI ILIAS',' (DERDAKI ILIAS)'),'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(files[k].replaceAll(' ','_'))]
 const sourceTabs={

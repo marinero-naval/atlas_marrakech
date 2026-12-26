@@ -9,3 +9,12 @@ const culture=[
 ['La música gnawa','gnawa','El instrumento de la foto es un <i>guembri</i>, un laúd grave de tres cuerdas. Suele acompañarse de las <i>qraqeb</i>, unas castañuelas de hierro. Es la música de los gnawa, una tradición ligada a las personas esclavizadas que llegaron del sur del Sáhara. En la <i>lila</i>, su ceremonia nocturna, se unen ritmo, trance y devoción. La UNESCO la inscribió en 2019 como patrimonio inmaterial. Si os paráis a escuchar en la plaza, dejad una propina.'],
 ['Leer un cartel','cartel','En esta placa, el nombre de la calle aparece en letras árabes y latinas. En los edificios oficiales veréis también el <i>tifinag</i>, el alfabeto del amazig. Dos palabras os ayudarán a orientaros en la Medina: <i>bab</i> es una puerta de la muralla y <i>derb</i>, un callejón que a menudo no tiene salida.']
 ]
+const precautions=[
+['Guías espontáneos','Es frecuente que alguien os diga que una calle está cerrada, o se ofrezca a acompañaros, y después os pida dinero. Responded «la, shúkran» y seguid andando. Si queréis un guía, comprobad que lleva la acreditación oficial.'],
+['Hurtos y motos','Llevad el móvil y la cartera bien guardados, sobre todo en la Medina. A veces los tirones de bolsos y joyas se hacen desde una moto. Las motos y los carros también pasan muy cerca en las calles estrechas, así que mirad bien antes de cruzar o de cambiar de lado. De noche, evitad las zonas solitarias.'],
+['Atención no deseada','Algunas mujeres reciben piropos o comentarios insistentes por la calle. Lo más práctico suele ser no contestar y seguir andando. La ropa holgada que cubre hombros y rodillas puede ayudar a pasar más desapercibidos.'],
+['En pareja','Evitad las muestras de afecto en público, sobre todo cerca de las mezquitas. La ley marroquí prohíbe las relaciones fuera del matrimonio, pero por lo general no se aplica a los turistas extranjeros que comparten habitación. Las relaciones entre personas del mismo sexo también son ilegales.'],
+['Drogas','Si os ofrecen hachís, decid que no. Es ilegal, también en cantidades pequeñas, y puede acabar en multa o cárcel. Tampoco aceptéis paquetes ni encargos de desconocidos.'],
+['Taxis y agua','Antes de subir a un taxi, pedid que pongan el taxímetro o acordad el precio total. Para beber, elegid agua embotellada y comprobad que el precinto está intacto.'],
+['En una emergencia','Policía, 19 o 190. Ambulancia, 150.']
+]
