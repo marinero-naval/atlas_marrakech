@@ -22,6 +22,9 @@
 - [UNESCO · Fundación de Fez el Yedid](https://whc.unesco.org/document/152893#page=2)
 - [UNESCO · Ciudad histórica de Mequinez](https://whc.unesco.org/en/list/793)
 - [Portal de Marruecos · Fechas clave de la historia](https://maroc.ma/es/historia-de-marruecos/fechas-clave?page=11)
+- [Wikipedia · Tratado de Fez](https://en.wikipedia.org/wiki/Treaty_of_Fes)
+- [Wikipedia · Abdelhafid](https://en.wikipedia.org/wiki/Abd_al-Hafid_of_Morocco)
+- [Wikipedia · Ben Arafa](https://en.wikipedia.org/wiki/Mohammed_Ben_Aarafa)
 
 ## Cultura
 
