@@ -55,7 +55,7 @@ function cultureView(){
 }
 
 function safetyView(){
- const cautions=precautions.map(([title,body])=>`<article class="topic"><h2>${title}</h2>${p(body)}</article>`).join('')
+ const cautions=precautions.map(([title,body])=>`<article class="topic"><h2>${title}</h2>${Array.isArray(body)?`<ul>${body.map(x=>`<li>${x}</li>`).join('')}</ul>`:p(body)}</article>`).join('')
  root.innerHTML=`<div class="top"><h1>Precauciones</h1></div><section class="precautions fade">${cautions}</section>`
 }
 

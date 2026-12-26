@@ -1,4 +1,4 @@
-# Marrakech · Atlas de bolsillo
+# Marrakech
 
 Proyecto extraído de Atlas-Marrakech.html. No requiere dependencias ni compilación.
 

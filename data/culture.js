@@ -15,6 +15,7 @@ const precautions=[
 ['Atención no deseada','Algunas mujeres reciben piropos o comentarios insistentes por la calle. Lo más práctico suele ser no contestar y seguir andando. La ropa holgada que cubre hombros y rodillas puede ayudar a pasar más desapercibidos.'],
 ['En pareja','Evitad las muestras de afecto en público, sobre todo cerca de las mezquitas. La ley marroquí prohíbe las relaciones fuera del matrimonio, pero por lo general no se aplica a los turistas extranjeros que comparten habitación. Las relaciones entre personas del mismo sexo también son ilegales.'],
 ['Drogas','Si os ofrecen hachís, decid que no. Es ilegal, también en cantidades pequeñas, y puede acabar en multa o cárcel. Tampoco aceptéis paquetes ni encargos de desconocidos.'],
-['Taxis y agua','Antes de subir a un taxi, pedid que pongan el taxímetro o acordad el precio total. Para beber, elegid agua embotellada y comprobad que el precinto está intacto.'],
-['En una emergencia','Policía, 19 o 190. Ambulancia, 150.']
+['Taxis','Antes de subir a un taxi, pedid que pongan el taxímetro o acordad el precio total.'],
+['Agua','Para beber, elegid agua embotellada y comprobad que el precinto está intacto.'],
+['En una emergencia',['Policía: 19 o 190','Ambulancia: 150']]
 ]
