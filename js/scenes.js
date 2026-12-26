@@ -18,11 +18,10 @@ function sceneSlide(key,state=''){
 }
 
 function sceneButton(){
- return `<button class="open-scene" onclick="openScene(periods[epoch].scene)" aria-haspopup="dialog">
-   <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+ return `<button class="open-scene" onclick="openScene(periods[epoch].scene)" aria-haspopup="dialog" aria-label="Ver el cambio" title="Ver el cambio">
+   <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
     <circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/>
    </svg>
-   Ver el cambio
   </button>`
 }
 

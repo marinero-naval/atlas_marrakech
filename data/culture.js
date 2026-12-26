@@ -49,5 +49,5 @@ const precautions=[
 ['Drogas','Si os ofrecen hachís, decid que no. Es ilegal, también en cantidades pequeñas, y puede acabar en multa o cárcel. Tampoco aceptéis paquetes ni encargos de desconocidos.'],
 ['Taxis','Antes de subir a un taxi, pedid que pongan el taxímetro o acordad el precio total.'],
 ['Agua','Para beber, elegid agua embotellada y comprobad que el precinto está intacto.'],
-['En una emergencia',['Policía: 19 o 190','Ambulancia: 150']]
+['Emergencia',['Policía: 19 o 190','Ambulancia: 150']]
 ]

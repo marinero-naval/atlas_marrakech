@@ -9,7 +9,7 @@ Abre index.html en Safari o Chrome, o desde Terminal ejecuta `python3 -m http.se
 
 ## Comparar las épocas
 
-En Historia, pulsa **Ver el cambio** para ver el antes y el después. Los números 1 y 2 señalan las dos diferencias principales en ambas imágenes. Debajo encontrarás una breve explicación de cada una. Los créditos están en [CREDITOS.md](CREDITOS.md).
+En Historia, pulsa el círculo de la esquina de la imagen para ver el antes y el después. Los números 1 y 2 señalan las dos diferencias principales en ambas imágenes. Debajo encontrarás una breve explicación de cada una. Los créditos están en [CREDITOS.md](CREDITOS.md).
 
 ## Estructura
 - `index.html` contiene la interfaz base.
