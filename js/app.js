@@ -7,7 +7,9 @@ const paths={
  speech:'M3 4H15V13H8L4 16.5V13H3ZM18 9H21V18H20V21.5L16 18H10V16',
  left:'M20 12H4M11 5L4 12L11 19',
  right:'M4 12H20M13 5L20 12L13 19',
- up:'M12 20V4M5 11L12 4L19 11',
+ prev:'M15.5 4L7.5 12L15.5 20',
+ next:'M8.5 4L16.5 12L8.5 20',
+ up:'M4 16L12 8L20 16',
  person:'M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7ZM4 21V19Q4 14 12 14Q20 14 20 19V21Z',
  flag:'M5 22V3M5 4C10 0 15 8 21 4V15C15 19 10 11 5 15',
  shield:'M12 3L20 6V11Q20 18 12 21.5Q4 18 4 11V6ZM12 8V13M12 16.5V16.6',
@@ -67,8 +69,8 @@ function bars(rows,note){
   <div class="bar-row"><span>${label}</span><b>${text}</b><i style="width:${(value/max*100).toFixed(1)}%"></i></div>`).join('')}</div>`
 }
 const bullets=list=>`<ul>${list.map(item=>`<li>${item}</li>`).join('')}</ul>`
-const economyView=()=>`<section class="economy fade">${economy.map(({title,text,list,rows,note})=>`
-  <article class="topic"><h2>${title}</h2><div>${text?p(text):''}${list?bullets(list):''}${rows?bars(rows,note):''}</div></article>`).join('')}</section>`
+const economyView=()=>`<section class="economy fade">${economy.map(({title,text,rows,note,after,list})=>`
+  <article class="topic"><h2>${title}</h2><div>${text?p(text):''}${rows?bars(rows,note):''}${after?p(after):''}${list?bullets(list):''}</div></article>`).join('')}</section>`
 
 function safetyView(){
  const cautions=precautions.map(([title,body])=>`<article class="topic"><h2>${title}</h2>${Array.isArray(body)?bullets(body):p(body)}</article>`).join('')
@@ -87,7 +89,7 @@ const historyFacts=[
 ]
 
 function eraArrow(step){
- return b(ico(step<0?'left':'right',22),'setEra(epoch+('+step+'))','era-arrow','data-step="'+step+'"')
+ return b(ico(step<0?'prev':'next',30),'setEra(epoch+('+step+'))','era-arrow','data-step="'+step+'"')
 }
 
 function timeline(){
@@ -96,7 +98,7 @@ function timeline(){
   'setEra('+i+')','era',`aria-label="${era.short} · ${era.year}" ${i===epoch?'aria-current="step"':''}`
  )).join('')
  return `<div class="timeline" role="group" aria-label="Línea temporal">
-  ${eraArrow(-1)}<div class="rail">${buttons}</div>${eraArrow(1)}
+  <div class="rail">${buttons}</div>
  </div>`
 }
 
@@ -141,9 +143,10 @@ function historyView(){
     </div>`).join('')}
    </div>
    ${timeline()}
+   ${eraArrow(-1)}${eraArrow(1)}
   </div>
   <div class="era-body">${eraContent()}</div>
-  <footer class="era-end">${b(ico('up',22),'backToTop()','to-top','aria-label="Volver arriba" title="Volver arriba"')}</footer>
+  <footer class="era-end">${b(ico('up',30),'backToTop()','to-top','aria-label="Volver arriba" title="Volver arriba"')}</footer>
  </article>`
  refreshTimeline()
  centerEra()
