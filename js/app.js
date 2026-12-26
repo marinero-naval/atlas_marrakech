@@ -14,7 +14,7 @@ const paths={
  map:'M3 5L9 3L15 5L21 3V19L15 21L9 19L3 21ZM9 3V19M15 5V21',fav:'M5 21V4Q5 3 6 3H18Q19 3 19 4V21L12 16Z',sound:'M3 9H7L12 5V19L7 15H3ZM16 9Q19 12 16 15M19 6Q25 12 19 18',info:'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12ZM12 11V17M12 7V7.2',save:'M12 3V15L7 10M12 15L17 10M3 15V20H21V15',ok:'M4 13L10 19L21 5',x:'M5 5L19 19M5 19L19 5',search:'M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10ZM16 16L22 22',view:'M3 9V3H9M15 3H21V9M21 15V21H15M3 15V21H9',pin:'M12 22S4 14 4 9A8 8 0 0 1 20 9C20 14 12 22 12 22ZM15 9A3 3 0 1 1 9 9A3 3 0 1 1 15 9',locate:'M20 12A8 8 0 1 1 4 12A8 8 0 1 1 20 12ZM12 2V6M12 18V22M2 12H6M18 12H22M12 12H12.2'}
 function ico(k,w=21,fill=false){return '<svg aria-hidden="true" width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="'+(fill?'currentColor':'none')+'" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="'+paths[k]+'"/></svg>'}
 const b=(s,fn,cl='',attrs='')=>'<button class="'+cl+'" onclick="'+fn+'" '+attrs+'>'+s+'</button>',cap=s=>'<div class="caps">'+s+'</div>',img=(i,alt='')=>'<img alt="'+alt+'" src="'+imageURL(i)+'">',p=s=>'<p>'+s+'</p>',small=s=>'<div class="small">'+s+'</div>'
-let epoch=2,site='riad',scope=0,group='',search='',langTab='general',page='history',tipTimer,stopMap=()=>{},redrawMap=()=>{},afterClose=null
+let epoch=2,site='riad',scope=0,group='',search='',langTab='general',cultureTab='customs',page='history',tipTimer,stopMap=()=>{},redrawMap=()=>{},afterClose=null
 function toast(s){clearTimeout(tipTimer);$('#msg').textContent=s;tipTimer=setTimeout(()=>$('#msg').textContent='',3800)}
 function pop(title,html,big=false){dlg.className=big?'big':'';dlg.innerHTML='<div class="bar dtop"><h3 id="dialog-title">'+title+'</h3>'+b(ico('x'),'dlg.close()','','aria-label="Cerrar"')+'</div>'+html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 dlg.onclose=()=>{stopSound();if(afterClose){afterClose();afterClose=null}}
@@ -24,6 +24,7 @@ const navIcons={map:'map',history:'scroll',culture:'museum',words:'speech',safet
 for(const button of $$('#nav button')){
  button.innerHTML=ico(navIcons[button.dataset.page],25)
  button.onclick=()=>{
+  if(button.dataset.page==='culture')cultureTab='customs'
   if(button.dataset.page==='words'){langTab='general';group='';search=''}
   go(button.dataset.page)
  }
@@ -46,13 +47,27 @@ function go(next){
  window.scrollTo(0,0)
 }
 
+const cultureTabs=[['customs','Costumbres'],['food','Gastronomía'],['economy','Economía']]
+function showCultureTab(tab){cultureTab=tab;go('culture')}
 function cultureView(){
- const stories=culture.map(([title,i,body])=>`
+ const head=`<div class="top"><h1>Cultura</h1>
+  <div class="mode tabs">${cultureTabs.map(([tab,label])=>
+   b(label,"showCultureTab('"+tab+"')",cultureTab===tab?'on':'',`aria-pressed="${cultureTab===tab}"`)).join('')}</div>
+ </div>`
+ root.innerHTML=head+(cultureTab==='economy'?economyView():storyCards(cultureTab==='food'?food:customs))
+}
+const storyCards=stories=>`<div class="more fade">${stories.map(([title,i,body])=>`
   <article class="storycard">
    ${img(i,photos[i].title)}<h2>${title}</h2>${p(body)}
-  </article>`).join('')
- root.innerHTML=`<div class="top"><h1>Cultura</h1></div><div class="more fade">${stories}</div>`
+  </article>`).join('')}</div>`
+// Cada barra se mide respecto al valor más alto de su grupo.
+function bars(rows,note){
+ const max=Math.max(...rows.map(row=>row[1]))
+ return `<div class="bars" role="group" aria-label="${note}">${rows.map(([label,value,text])=>`
+  <div class="bar-row"><span>${label}</span><b>${text}</b><i style="width:${(value/max*100).toFixed(1)}%"></i></div>`).join('')}</div>`
 }
+const economyView=()=>`<section class="economy fade">${[economy.income,...economy.topics].map(([title,body,rows,note])=>`
+  <article class="topic"><h2>${title}</h2><div>${p(body)}${rows?bars(rows,note):''}</div></article>`).join('')}</section>`
 
 function safetyView(){
  const cautions=precautions.map(([title,body])=>`<article class="topic"><h2>${title}</h2>${Array.isArray(body)?`<ul>${body.map(x=>`<li>${x}</li>`).join('')}</ul>`:p(body)}</article>`).join('')
@@ -633,7 +648,7 @@ function changeScope(n){scope=n;if(n===2)area='marr';if(n===0&&!['riad','plaza',
 document.fonts.load('500 16px Figtree').then(()=>redrawMap())
 // Al recargar se vuelve a la misma sección y al mismo punto. En una ventana nueva se empieza por Historia.
 window.addEventListener('pagehide',()=>{
- try{sessionStorage.setItem('atlas-view',JSON.stringify({page,epoch,site,scope,area,langTab,group,search,top:scrollY}))}catch{}
+ try{sessionStorage.setItem('atlas-view',JSON.stringify({page,epoch,site,scope,area,langTab,cultureTab,group,search,top:scrollY}))}catch{}
 })
 function restoreView(){
  let view={}
@@ -643,6 +658,7 @@ function restoreView(){
  if([0,1,2].includes(view.scope))scope=view.scope
  if(region[view.area])area=view.area
  if(view.langTab==='words')langTab='words'
+ if(cultureTabs.some(([tab])=>tab===view.cultureTab))cultureTab=view.cultureTab
  if(groups[view.group])group=view.group
  if(typeof view.search==='string')search=view.search
  go(['map','history','culture','words','safety'].includes(view.page)?view.page:'history')

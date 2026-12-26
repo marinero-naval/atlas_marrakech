@@ -15,7 +15,7 @@ En Historia, pulsa **Ver el cambio** para ver el antes y el después. Los númer
 - `index.html` contiene la interfaz base.
 - `css/` y `js/` contienen los estilos y la lógica del atlas. Los archivos `scenes.css` y `scenes.js` controlan las comparaciones.
 - `data/` reúne las épocas, los lugares, las costumbres, la geometría del mapa, los idiomas y el diccionario. `scenes.js` guarda los detalles de cada vista y `photos.js` identifica las fotografías y licencias.
-- `images/` contiene los iconos y dos JPEG que usa la web. Hay 29 fotografías en `images/fotos/` y ocho recreaciones históricas en `images/epocas/`. Las [instrucciones de generación](images/epocas/README.md) acompañan a las recreaciones.
+- `images/` contiene los iconos y dos JPEG que usa la web. Hay 32 fotografías en `images/fotos/` y ocho recreaciones históricas en `images/epocas/`. Las [instrucciones de generación](images/epocas/README.md) acompañan a las recreaciones.
 - `fonts/` incluye Figtree (redonda y cursiva), la tipografía de la web, con su licencia abierta (OFL).
 - `audio/` contiene los 126 MP3 con su numeración original.
 

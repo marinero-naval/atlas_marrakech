@@ -28,5 +28,8 @@ const photos={
   agafay:{"title": "Agafay", "author": "Jakub Hałun", "year": 2025, "license": "CC BY 4.0", "file": "Agafay_Desert,_Morocco,_20250125_1848_7301.jpg"},
   te:{"title": "Té en Marrakech", "author": "Adam Harangozó", "year": 2022, "license": "CC BY-SA 4.0", "file": "Mint_tea,_Marrakesh.jpg"},
   hammam:{"title": "Cúpula y chimeneas de un hammam", "author": "Robert Prazeres", "year": 2014, "license": "CC BY-SA 4.0", "file": "Marrakesh_hammam_DSCF9845.jpg"},
-  gnawa:{"title": "Músico con un guembri", "author": "Ahron de Leeuw", "year": 2009, "license": "CC BY 2.0", "file": "Guimbri_player,_Marrakech.jpg"}
+  gnawa:{"title": "Músico con un guembri", "author": "Ahron de Leeuw", "year": 2009, "license": "CC BY 2.0", "file": "Guimbri_player,_Marrakech.jpg"},
+  tanjia:{"title": "Pucheros de tanjía en el zoco", "author": "Adam Harangozó", "year": 2022, "license": "CC BY-SA 4.0", "file": "Tangia_in_Marrakech_03.jpg"},
+  msemen:{"title": "Msemen recién hecho", "author": "Yziyyan", "year": 2026, "license": "CC BY-SA 4.0", "file": "Traditional_Moroccan_Msemen.jpg"},
+  cena:{"title": "Puestos de caracoles en Jemaa el Fna", "author": "travelinknu", "year": 2007, "license": "CC BY-SA 2.0", "url": "https://www.flickr.com/photos/94535251@N00/860296882"}
 }
