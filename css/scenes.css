@@ -41,13 +41,11 @@ dialog.scene-viewer{width:min(1140px,94vw);max-height:94dvh}
 .scene-frame img{width:100%;height:auto;border-radius:9px}
 .scene-number{
  display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;
- font-size:14px;line-height:1;font-weight:700;color:white;background:var(--red)
-}
+ font-size:14px;line-height:1;font-weight:700;color:#fff;background:#000}
 .scene-frame .scene-number{
  position:absolute;transform:translate(-50%,-50%);pointer-events:none;
  box-shadow:0 0 0 2px var(--cream),0 2px 6px #0007
 }
-.scene-frame .scene-number:last-child,.scene-points li:last-child .scene-number{background:var(--slate)}
 .scene-points{list-style:none;padding:0;margin:20px 0}
 .scene-points li{display:flex;align-items:flex-start;gap:11px;font-size:16px;line-height:1.45}
 .scene-points strong{display:block;font-size:18px;font-weight:600;line-height:1.2;letter-spacing:-.015em;margin-bottom:6px}
