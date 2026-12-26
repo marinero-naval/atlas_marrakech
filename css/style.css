@@ -333,3 +333,4 @@ dialog{border:none;background:var(--cream);padding:0;color:var(--ink);width:min(
 @media(max-width:700px){.top .tabs{margin-inline:auto}}
 /* Sin línea separadora justo debajo del título. */
 .block:first-child,.precautions .topic:first-child{border-top:0;padding-top:12px}
+.era-cover,.era-cover button{touch-action:pan-y pinch-zoom}

@@ -201,6 +201,24 @@ async function setEra(i){
  if(turn===eraTurn)body.style.minHeight=''
 }
 
+// Deslizar el dedo sobre la portada pasa de época, como en una presentación.
+let swipe=null
+root.addEventListener('touchstart',e=>{
+ const cover=e.target.closest('.era-cover'),rail=e.target.closest('.rail')
+ const scrolls=rail&&rail.scrollWidth>rail.clientWidth+1
+ swipe=cover&&!scrolls&&e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null
+},{passive:true})
+root.addEventListener('touchend',e=>{
+ if(!swipe)return
+ const dx=e.changedTouches[0].clientX-swipe.x,dy=e.changedTouches[0].clientY-swipe.y
+ swipe=null
+ if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.5)return
+ // Evita que el mismo gesto pulse además un botón.
+ e.preventDefault()
+ setEra(epoch+(dx<0?1:-1))
+},{passive:false})
+root.addEventListener('touchcancel',()=>{swipe=null})
+
 async function changeSlide(turn){
  $$('.era-slide').at(-1).insertAdjacentHTML('afterend',sceneSlide(periods[epoch].scene,'entering'))
  const slide=$$('.era-slide').at(-1)
