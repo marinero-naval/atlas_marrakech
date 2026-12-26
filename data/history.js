@@ -50,11 +50,11 @@ const periods=[
     sites:['badi','tumbas','ben','mellah','laton']
   },
   {
-    short:'Alauíes', year:'Desde el siglo XVII',
+    short:'Alauíes', year:'Siglo XVII–1912',
     city:'Mequinez', person:'Mulay Ismaíl', event:'Traslado de la corte (siglo XVII)',
     scene:'bahia',
     intro:'Los patios vacíos de El Badi y los techos pintados de la Bahía cuentan cómo cambió el papel de Marrakech bajo los alauíes.',
-    story:'Los alauíes procedían del Tafilalt, en el sureste. Mulay Rashid reunió el poder en el siglo XVII. Su hermano Mulay Ismaíl subió al trono en 1672 y convirtió Mequinez en sede de su corte. Se desmontaron materiales de El Badi para reutilizarlos. Marrakech siguió acogiendo a distintos soberanos. A finales del XIX, los grandes visires Si Musa y Ba Ahmed construyeron y ampliaron la Bahía.',
+    story:'Los alauíes procedían del Tafilalt, en el sureste. Mulay Rashid reunió el poder en el siglo XVII. Su hermano Mulay Ismaíl subió al trono en 1672 y convirtió Mequinez en sede de su corte. Se desmontaron materiales de El Badi para reutilizarlos. Marrakech siguió acogiendo a distintos soberanos. A finales del XIX, los grandes visires Si Musa y Ba Ahmed construyeron y ampliaron la Bahía. La dinastía sigue reinando hoy con Mohamed VI.',
     religion:'Los alauíes también reivindican un linaje jerifiano. La autoridad del sultán se negociaba con juristas, notables y redes religiosas. La visita a los santuarios de los siete santos de Marrakech muestra otra dimensión de la ciudad, la devoción popular ligada a maestros y figuras veneradas del islam local.',
     peninsula:'La península y Marruecos siguieron unidos por comercio, embajadas, cautiverio y guerra. La presencia española en el norte, la guerra de 1859–1860 y la presión de las potencias europeas en el XIX ayudan a entender cómo se llegó a los protectorados.',
     sites:['bahia','badi','jardin','riad']
