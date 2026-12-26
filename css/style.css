@@ -206,7 +206,8 @@ dialog{border:none;background:var(--cream);padding:0;color:var(--ink);width:min(
 
 /* Idiomas */
 .tabs{width:fit-content}
-.tabs button{font-size:15px}
+.top .tabs button{padding:8px 26px;color:var(--soft)}
+.top .tabs .on{color:var(--red)}
 .lead{margin:14px 0 0;font-size:clamp(17px,1.25vw,20px);color:#3d3d3a}
 .block{border-top:1px solid var(--line);padding:36px 0 44px}
 .languages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 16px}
@@ -352,3 +353,4 @@ dialog{border:none;background:var(--cream);padding:0;color:var(--ink);width:min(
  .caution svg{width:74px;height:74px}
  #caution-text{padding-top:22px}
 }
+@media(max-width:700px){.top .tabs button{padding:7px 24px}}

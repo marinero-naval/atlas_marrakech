@@ -10,6 +10,10 @@ const paths={
  up:'M4 16L12 8L20 16',
  person:'M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7ZM4 21V19Q4 14 12 14Q20 14 20 19V21Z',
  flag:'M5 22V3M5 4C10 0 15 8 21 4V15C15 19 10 11 5 15',
+ lute:'M14.5 9.5Q17 14 13.5 18Q10 21.5 6 20Q2.5 18 3.5 14Q5 9.5 9.5 8.5Q12 8 14.5 9.5ZM14.5 9.5L20 4M18.3 2.3L21.7 5.7M10.7 14.3A1.7 1.7 0 1 1 7.3 14.3A1.7 1.7 0 1 1 10.7 14.3Z',
+ plate:'M17.2 12A5.4 5.4 0 1 1 6.4 12A5.4 5.4 0 1 1 17.2 12ZM13.6 12A1.8 1.8 0 1 1 10 12A1.8 1.8 0 1 1 13.6 12ZM0.6 4V7.5Q0.6 10 2.4 10Q4.2 10 4.2 7.5V4M2.4 10V20M20.4 20V4Q23.4 7 23.2 13H20.4',
+ money:'M2 6H22V18H2ZM15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12ZM5.5 12V12.1M18.5 12V12.1',
+ talk:'M10 10.5A3 3 0 1 1 4 10.5A3 3 0 1 1 10 10.5ZM1.5 21V20Q1.5 16 7 16Q12.5 16 12.5 20V21M12.5 3H22.5V10H18L15 13V10H12.5ZM15.7 6.5H19.3',
  shield:'M12 3L20 6V11Q20 18 12 21.5Q4 18 4 11V6ZM12 8V13M12 16.5V16.6',
  map:'M3 5L9 3L15 5L21 3V19L15 21L9 19L3 21ZM9 3V19M15 5V21',fav:'M5 21V4Q5 3 6 3H18Q19 3 19 4V21L12 16Z',sound:'M3 9H7L12 5V19L7 15H3ZM16 9Q19 12 16 15M19 6Q25 12 19 18',info:'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12ZM12 11V17M12 7V7.2',save:'M12 3V15L7 10M12 15L17 10M3 15V20H21V15',ok:'M4 13L10 19L21 5',x:'M5 5L19 19M5 19L19 5',search:'M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10ZM16 16L22 22',view:'M3 9V3H9M15 3H21V9M21 15V21H15M3 15V21H9',pin:'M12 22S4 14 4 9A8 8 0 0 1 20 9C20 14 12 22 12 22ZM15 9A3 3 0 1 1 9 9A3 3 0 1 1 15 9',locate:'M20 12A8 8 0 1 1 4 12A8 8 0 1 1 20 12ZM12 2V6M12 18V22M2 12H6M18 12H22M12 12H12.2'}
 function ico(k,w=21,fill=false){return '<svg aria-hidden="true" width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="'+(fill?'currentColor':'none')+'" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="'+paths[k]+'"/></svg>'}
@@ -71,12 +75,15 @@ function show(next){
  window.scrollTo(0,0)
 }
 
-const cultureTabs=[['customs','Costumbres'],['food','Gastronomía'],['economy','Economía']]
+const cultureTabs=[['customs','Costumbres','lute'],['food','Gastronomía','plate'],['economy','Economía','money']]
+const languageTabs=[['general','Información general','info'],['words','Palabras y expresiones','talk']]
+// Menú de iconos. El nombre de cada opción queda para los lectores de pantalla.
+const iconTabs=(tabs,current,action)=>`<div class="mode tabs">${tabs.map(([tab,label,icon])=>
+ b(ico(icon,26),action+"('"+tab+"')",current===tab?'on':'',`aria-label="${label}" title="${label}" aria-pressed="${current===tab}"`)).join('')}</div>`
 function showCultureTab(tab){cultureTab=tab;go('culture')}
 function cultureView(){
  const head=`<div class="top tabs-top"><h1 class="unseen">Cultura</h1>
-  <div class="mode tabs">${cultureTabs.map(([tab,label])=>
-   b(label,"showCultureTab('"+tab+"')",cultureTab===tab?'on':'',`aria-pressed="${cultureTab===tab}"`)).join('')}</div>
+  ${iconTabs(cultureTabs,cultureTab,'showCultureTab')}
  </div>`
  root.innerHTML=head+(cultureTab==='economy'?economyView():storyCards(cultureTab==='food'?food:customs))
 }
@@ -288,8 +295,7 @@ function dictionary(){
 }
 
 const languagesHead=()=>`<div class="top tabs-top"><h1 class="unseen">Idiomas</h1>
-  <div class="mode tabs">${[['general','Información general'],['words','Palabras y expresiones']].map(([tab,label])=>
-   b(label,"showLangTab('"+tab+"')",langTab===tab?'on':'',`aria-pressed="${langTab===tab}"`)).join('')}</div>
+  ${iconTabs(languageTabs,langTab,'showLangTab')}
  </div>`
 
 function languagesView(){
