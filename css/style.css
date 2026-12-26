@@ -335,8 +335,7 @@ dialog{border:none;background:var(--cream);padding:0;color:var(--ink);width:min(
 .tabs-top{display:flex;justify-content:center}
 .precautions{display:grid;gap:30px;max-width:720px;margin:0 auto;padding-top:34px}
 .caution{display:grid;grid-template-columns:61px 1fr;gap:28px;align-items:start;font-size:clamp(17px,1.25vw,19px);line-height:1.55}
-/* El centro del icono queda a la altura de la primera línea. */
-.caution svg{justify-self:center;width:56px;height:56px;margin-top:calc((1.55em - 56px)/2);overflow:visible}
+.caution svg{justify-self:center;width:56px;height:56px;overflow:visible}
 .caution .spot{fill:#e5a68b}
 .caution .line{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .caution p,.caution ul{margin:0;color:#3d3d3a}
@@ -344,6 +343,6 @@ dialog{border:none;background:var(--cream);padding:0;color:var(--ink);width:min(
 @media(max-width:700px){
  .precautions{gap:26px;padding-top:24px}
  .caution{grid-template-columns:50px 1fr;gap:18px}
- .caution svg{width:46px;height:46px;margin-top:calc((1.55em - 46px)/2)}
+ .caution svg{width:46px;height:46px}
 }
 @media(max-width:700px){.top .tabs button{padding:7px 24px}}
