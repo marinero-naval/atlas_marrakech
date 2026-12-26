@@ -252,12 +252,17 @@ dialog{border:none;background:var(--cream);padding:0;color:var(--ink);width:min(
 .map-top{display:flex;justify-content:center}
 .map-top .mode button{font-size:15px;padding:9px 20px}
 .unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.epoch{border-top:1px solid var(--line);margin-top:20px;padding-top:16px;font-size:15px;color:var(--soft)}
-.epoch strong{color:var(--ink);font-weight:600;margin-right:4px}
-.epoch-dots{position:relative;display:flex;justify-content:space-between;align-items:center;height:12px;margin-bottom:10px}
+.epoch{border-top:1px solid var(--line);margin-top:24px;padding:26px 48px 62px}
+.epoch-dots{position:relative;display:flex;justify-content:space-between;align-items:center;height:12px}
 .epoch-dots::before{content:"";position:absolute;left:0;right:0;height:1px;background:#d1cfc5}
-.epoch-dots span{position:relative;width:7px;height:7px;border-radius:50%;background:#c4c1b5}
-.epoch-dots .on{width:12px;height:12px;background:var(--red);box-shadow:0 0 0 3px var(--cream)}
+.epoch-dots>span{position:relative;width:7px;height:7px;border-radius:50%;background:#c4c1b5}
+.epoch-dots>.on{width:12px;height:12px;background:var(--red);box-shadow:0 0 0 3px var(--cream)}
+/* La época se escribe centrada justo debajo de su punto. */
+.epoch-label{
+ position:absolute;top:calc(100% + 11px);left:50%;transform:translateX(-50%);
+ text-align:center;white-space:nowrap;font-size:14px;line-height:1.4;color:var(--soft)
+}
+.epoch-label strong{display:block;font-size:15px;font-weight:600;color:var(--ink)}
 .maplayout{display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:1fr 345px;gap:24px;height:clamp(550px,calc(100dvh - 260px),990px);margin-bottom:22px}
 .viewport{
  position:relative;overflow:clip;isolation:isolate;min-width:0;background:#f1e6d1;
