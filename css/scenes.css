@@ -52,8 +52,6 @@ dialog.scene-viewer{width:min(1140px,94vw);max-height:94dvh}
 .scene-points li{display:flex;align-items:flex-start;gap:11px;font-size:16px;line-height:1.45}
 .scene-points strong{display:block;font-size:18px;font-weight:600;line-height:1.2;letter-spacing:-.015em;margin-bottom:6px}
 .scene-credit{border-top:1px solid var(--line);padding-top:12px;color:var(--soft);font-size:12px}
-.credits p{font-size:15px}
-.inside .credits a{display:inline}
 @media(max-width:870px),(max-height:720px){
  .scene-viewer .dtop{padding:6px 6px 6px 15px}
  .scene-content{padding:10px 15px}

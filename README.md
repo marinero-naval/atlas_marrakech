@@ -9,7 +9,7 @@ Abre index.html en Safari o Chrome, o desde Terminal ejecuta `python3 -m http.se
 
 ## Comparar las épocas
 
-En Historia, pulsa **Ver el cambio** para ver el antes y el después. Los números 1 y 2 señalan las dos diferencias principales en ambas imágenes. Debajo encontrarás una breve explicación de cada una. La guía incluye los créditos en **Fuentes → Imágenes**.
+En Historia, pulsa **Ver el cambio** para ver el antes y el después. Los números 1 y 2 señalan las dos diferencias principales en ambas imágenes. Debajo encontrarás una breve explicación de cada una. Los créditos están en [CREDITOS.md](CREDITOS.md).
 
 ## Estructura
 - `index.html` contiene la interfaz base.
@@ -19,7 +19,7 @@ En Historia, pulsa **Ver el cambio** para ver el antes y el después. Los númer
 - `fonts/` incluye Figtree (redonda y cursiva), la tipografía de la web, con su licencia abierta (OFL).
 - `audio/` contiene los 126 MP3 con su numeración original.
 
-Los scripts clásicos se cargan en orden; no son módulos ES. Se conservan las fuentes y créditos originales en el apartado de información. El punto del riad sigue siendo aproximado. La edición funciona con los recursos locales juntos; no incluye el EPUB. Los enlaces externos necesitan internet.
+Los scripts clásicos se cargan en orden; no son módulos ES. Las fuentes y los créditos se conservan en [CREDITOS.md](CREDITOS.md). El punto del riad sigue siendo aproximado. La edición funciona con los recursos locales juntos; no incluye el EPUB. Los enlaces externos necesitan internet.
 
 ## iCloud Drive
 Descomprime el ZIP y mueve la carpeta atlas_marrakech a iCloud Drive desde Finder. Abre esa carpeta en VS Code o Codex.

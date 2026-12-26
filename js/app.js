@@ -371,10 +371,7 @@ function mapView(){
    <aside class="mapaside">
     <div id="mapinfo" aria-live="polite"></div>
    </aside>
-  </div>
-  <div class="mapnote small">${regionMode?
-   'Esquema de las dos orillas, con posiciones geográficas aproximadas. Elige un punto para relacionarlo con su época.':
-   'Toca un punto para conocer el lugar. Arrastra para recorrer el plano y amplía para ver más nombres e imágenes. La línea azul es el Issil, el río de Marrakech, que baja casi seco buena parte del año. Las distancias son en línea recta. El patio del riad es una recreación.'}</div>`
+  </div>`
  const viewport=$('#view'),canvas=$('canvas'),ctx=canvas.getContext('2d'),pins=$('#pins')
  const moving=new Map()
  let W,H,S,x0,y0,base,focus=regionMode?area:site,movingPin=null,down,slip=false
@@ -632,50 +629,6 @@ function mapView(){
 }
 let pick,zoomBy,fitMap
 function changeScope(n){scope=n;if(n===2)area='marr';if(n===0&&!['riad','plaza','ben'].includes(site))site='riad';go('map')}
-const refs=[
- ['UNESCO · Medina de Marrakech','https://whc.unesco.org/es/list/331'],['Metropolitan Museum · Almorávides y almohades','https://www.metmuseum.org/es/essays/the-art-of-the-almoravid-and-almohad-periods-ca-1062-1269'],['Metropolitan Museum · El minbar de Córdoba','https://resources.metmuseum.org/resources/metpublications/pdf/The_Minbar_from_the_Kutubiyya_Mosque.pdf'],['Turismo de Marruecos · Dinastías','https://www.visitmorocco.com/es/descubrir-marruecos/historia-dinastica-de-marruecos'],['UNESCO · La medina de Fez','https://whc.unesco.org/en/list/170/'],['UNESCO · Rabat','https://whc.unesco.org/en/list/1401/'],['UNESCO · La tradición oral de Jemaa el Fna','https://ich.unesco.org/en/RL/jemaa-el-fna-square-and-its-cultural-space-00014'],['Archnet · Qubba','https://www.archnet.org/sites/1739'],['Archnet · Mezquita de la Kasbah','https://www.archnet.org/sites/1743'],['Archnet · El Badi','https://www.archnet.org/sites/20915'],['Archnet · La Bahía','https://www.archnet.org/sites/2843'],['Madrasa Ben Youssef · Historia','https://www.medersabenyoussef.ma/en/histoire/'],['Turismo de Marrakech · Mellah','https://visitmarrakech.com/es/listing/le-mellah/'],['Constitución marroquí de 2011','https://maroc.ma/sites/default/files/2024-10/constitution_du_1er_juillet_2011.pdf'],['Mapa © OpenStreetMap y colaboradores · ODbL 1.0','https://www.openstreetmap.org/copyright'],['Peace Corps Morocco · Moroccan Arabic, lecciones 1–30','https://files.peacecorps.gov/multimedia/audio/languagelessons/morocco/MO_Arabic_Language_Lessons.pdf'],['Lingua Libre · Darija','https://commons.wikimedia.org/wiki/Category:Lingua_Libre_pronunciation-ary'],['Licencia de las grabaciones de Lingua Libre · CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/']
-]
-const historySources=[
- ['European Scientific Journal · Las crecidas del Issil','https://eujournal.org/index.php/esj/article/view/1681'],
- ['Museo Sin Fronteras · Los meriníes','https://islamicart.museumwnf.org/dynasty.php?id=35'],
- ['UNESCO · Fundación de Fez el Yedid','https://whc.unesco.org/document/152893#page=2'],
- ['UNESCO · Ciudad histórica de Mequinez','https://whc.unesco.org/en/list/793'],
- ['Portal de Marruecos · Fechas clave de la historia','https://maroc.ma/es/historia-de-marruecos/fechas-clave?page=11']
-]
-const cultureSources=[
- ['Alto Comisionado de Planificación · Censo de 2024','https://www.hcp.ma/Chiffres-cles-du-RGPH-2024_a4036.html'],
- ['UNESCO · Gnawa','https://ich.unesco.org/en/RL/gnawa-01170'],
- ['Lonely Planet · El <i>hammam</i> en Marrakech','https://www.lonelyplanet.com/articles/how-to-hammam-tips-tricks-marrakesh-best-spas'],
- ['Gobierno británico · Seguridad en Marruecos','https://www.gov.uk/foreign-travel-advice/morocco/safety-and-security'],
- ['Gobierno británico · Teléfonos de emergencia','https://www.gov.uk/foreign-travel-advice/morocco/getting-help'],
- ['Turismo de Marrakech · Teléfonos útiles','https://visitmarrakech.com/en/planification/infos-numeros-utiles/']
-]
-const llCredit=k=>['«'+words.find(w=>w[5]===k)[1]+'» · '+files[k].split(')-')[1].split('-')[0].replace(' (DERDAKI ILIAS',' (DERDAKI ILIAS)'),'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(files[k].replaceAll(' ','_'))]
-const sourceTabs={
- history:['Historia y mapa',()=>sourceLinks(refs.slice(0,15).concat(historySources))],
- culture:['Cultura',()=>sourceLinks(cultureSources)],
- images:['Imágenes',()=>photoCredits()],
- audio:['Audios',()=>`<p>Grabaciones de Peace Corps Morocco recortadas por expresión y palabras de Lingua Libre, con el crédito de cada hablante. Seis ejemplos combinan fragmentos, por lo que cambia la voz. Los audios se han convertido a MP3 y se ha ajustado el volumen. Las adaptaciones de Lingua Libre conservan la licencia CC BY-SA 4.0.</p>
-  ${sourceLinks(refs.slice(15))}${sourceLinks(Object.keys(files).map(llCredit))}`]
-}
-const sourceLinks=list=>list.map(([title,url])=>`<a rel="noopener" target="_blank" href="${url}">${title}</a>`).join('')
-function about(){
- pop('Fuentes',`<div class="source-tabs"><div class="mode">${Object.entries(sourceTabs).map(([key,[label]])=>
-   b(label,"showSources('"+key+"')",'','data-source="'+key+'"')).join('')}</div></div>
-  <div class="inside source-list" tabindex="0" role="region" aria-label="Lista de fuentes"></div>`)
- dlg.className='sources'
- showSources('history')
-}
-function showSources(key){
- for(const button of $$('[data-source]')){
-  const on=button.dataset.source===key
-  button.classList.toggle('on',on)
-  button.setAttribute('aria-pressed',on)
- }
- $('.source-list').innerHTML=sourceTabs[key][1]()
- $('.source-list').scrollTop=0
-}
-$('#about').innerHTML=ico('info')
 // Los rótulos del mapa se miden con la tipografía ya cargada.
 document.fonts.load('500 16px Figtree').then(()=>redrawMap())
 // Al recargar se vuelve a la misma sección y al mismo punto. En una ventana nueva se empieza por Historia.

@@ -9,15 +9,6 @@ function photoCredit(key){
   <a href="https://creativecommons.org/licenses/${type}/${version}/" target="_blank" rel="noopener">${license}</a>`
 }
 
-function photoCredits(){
- return `<div class="credits">
-  <p>Las vistas históricas son interpretaciones generadas con IA y sus detalles son orientativos. En el Haouz, ambas vistas son ilustraciones.</p>
-  <p>Fotografías de Wikimedia Commons adaptadas a la pantalla y convertidas a WebP. Las recreaciones basadas en ellas se publican con la misma licencia que la fotografía de origen.</p>
-  ${Object.keys(photos).map(key=>`<p><strong>${photos[key].title}</strong>${scenes[key]?' · Foto y recreación':''}<br>${photoCredit(key)}</p>`).join('')}
-  <p>La ficha del riad muestra una ilustración de un patio tradicional. La fotografía de un riad en Cultura corresponde a otro alojamiento.</p>
- </div>`
-}
-
 const coverURL=key=>scenes[key].coverPhoto?imageURL(key):pastURL(key)
 
 function sceneSlide(key,state=''){
