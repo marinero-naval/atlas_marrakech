@@ -41,13 +41,26 @@ const economy=[
    '<b>En Marrakech:</b> la dependencia es mucho mayor. La ciudad reunió en 2025 cerca del 31 % de las noches de hotel de todo el país. De los visitantes viven hoteles, <i>riads</i>, restaurantes, guías, taxistas y buena parte de los artesanos de los zocos, así que una crisis como la de 2020 se nota mucho más.']}
 ]
 const precautions=[
-['Guías espontáneos','signpost','Es frecuente que alguien os diga que una calle está cerrada, o se ofrezca a acompañaros, y después os pida dinero. Responded <i>la, shúkran</i> y seguid andando. Si queréis un guía, comprobad que lleva la acreditación oficial.'],
-['Hurtos','bag','Llevad el móvil y la cartera bien guardados, sobre todo en la Medina. A veces los tirones de bolsos y joyas se hacen desde una moto. De noche, evitad las zonas solitarias.'],
+['Agua','water','Para beber, elegid agua embotellada y comprobad que el precinto está intacto.'],
+['Taxis','taxi','Antes de subir a un taxi, pedid que pongan el taxímetro o acordad el precio total.'],
+['Guías espontáneos','guide','Es frecuente que alguien os diga que una calle está cerrada, o se ofrezca a acompañaros, y después os pida dinero. Responded <i>la, shúkran</i> y seguid andando. Si queréis un guía, comprobad que lleva la acreditación oficial.'],
 ['Tráfico','moto','Las motos y los carros pasan muy cerca en las calles estrechas, así que mirad bien antes de cruzar o de cambiar de lado.'],
 ['Atención no deseada','eye','Algunas mujeres reciben piropos o comentarios insistentes por la calle. Lo más práctico suele ser no contestar y seguir andando. La ropa holgada que cubre hombros y rodillas puede ayudar a pasar más desapercibidos.'],
-['En pareja','heart','Evitad las muestras de afecto en público, sobre todo cerca de las mezquitas. La ley marroquí prohíbe las relaciones fuera del matrimonio, pero por lo general no se aplica a los turistas extranjeros que comparten habitación. Las relaciones entre personas del mismo sexo también son ilegales.'],
+['En pareja','couple','Evitad las muestras de afecto en público, sobre todo cerca de las mezquitas. La ley marroquí prohíbe las relaciones fuera del matrimonio, pero por lo general no se aplica a los turistas extranjeros que comparten habitación. Las relaciones entre personas del mismo sexo también son ilegales.'],
+['Hurtos','theft','Llevad el móvil y la cartera bien guardados, sobre todo en la Medina. A veces los tirones de bolsos y joyas se hacen desde una moto. De noche, evitad las zonas solitarias.'],
 ['Drogas','pill','Si os ofrecen hachís, decid que no. Es ilegal, también en cantidades pequeñas, y puede acabar en multa o cárcel. Tampoco aceptéis paquetes ni encargos de desconocidos.'],
-['Taxis','taxi','Antes de subir a un taxi, pedid que pongan el taxímetro o acordad el precio total.'],
-['Agua','drop','Para beber, elegid agua embotellada y comprobad que el precinto está intacto.'],
 ['Emergencia','phone',['Policía: 19 o 190','Ambulancia: 150']]
 ]
+
+// Dibujos de las precauciones. «spot» es la mancha de color y «line», el trazo.
+const cautionIcons={
+ water:['M14 27Q19 24 24 27T34 27V40Q34 43 31 43H17Q14 43 14 40Z','M19 5H29V10H19ZM20.5 10V14Q14 17 14 23V40Q14 43 17 43H31Q34 43 34 40V23Q34 17 27.5 14V10'],
+ taxi:['M18 7H30V13H18Z','M18 7H30V13H18ZM11.5 24L14.5 15.5Q15.3 13 18 13H30Q32.7 13 33.5 15.5L36.5 24M11 24H37Q42 24 42 29V37H6V29Q6 24 11 24ZM15.5 30.5A2 2 0 1 1 11.5 30.5A2 2 0 1 1 15.5 30.5ZM36.5 30.5A2 2 0 1 1 32.5 30.5A2 2 0 1 1 36.5 30.5ZM21 31H27M9 37V41Q9 42 10 42H14Q15 42 15 41V37M33 37V41Q33 42 34 42H38Q39 42 39 41V37'],
+ guide:['M34 6H45L42 10.5L45 15H34Z','M34 43V6H45L42 10.5L45 15H34M20.5 12A5 5 0 1 1 10.5 12A5 5 0 1 1 20.5 12ZM6 43V33Q6 22 15.5 22Q20 22 23 25L34 28M25 43V32'],
+ moto:['M6 27Q7 20 14 20H25L28 34H18Q17 27 6 27Z','M17 35A6 6 0 1 1 5 35A6 6 0 1 1 17 35ZM43 35A6 6 0 1 1 31 35A6 6 0 1 1 43 35ZM6 27Q7 20 14 20H25L28 34H18M28 34H30L34 21M28 10H33L37 29'],
+ eye:['M31 24A7 7 0 1 1 17 24A7 7 0 1 1 31 24Z','M4 24Q13 11 24 11Q35 11 44 24Q35 37 24 37Q13 37 4 24ZM31 24A7 7 0 1 1 17 24A7 7 0 1 1 31 24ZM24 24V24.1'],
+ couple:['M32 41C24 35 20 31 20 26.5A6.2 6.2 0 0 1 32 24A6.2 6.2 0 0 1 44 26.5C44 31 40 35 32 41Z','M17.5 31C8 24 4 19.5 4 14.5A7.3 7.3 0 0 1 17.5 11.5A7.3 7.3 0 0 1 31 14.5M32 41C24 35 20 31 20 26.5A6.2 6.2 0 0 1 32 24A6.2 6.2 0 0 1 44 26.5C44 31 40 35 32 41Z'],
+ theft:['M21 23H30L31.5 32H19.5Z','M21 23H30L31.5 32H19.5ZM22.5 23Q25.5 16.5 28.5 23M14 10A4 4 0 1 1 6 10A4 4 0 1 1 14 10ZM12 17L15 29L8 34L10 43M15 29L20 36L27 39M12 18L5 22L2 18M12 18L23 20M43 10A4 4 0 1 1 35 10A4 4 0 1 1 43 10ZM39 17V30L35 43M39 30L43 43M39 19L28 20.5'],
+ pill:['M17.5 17.5L30.5 30.5L21 40A9.2 9.2 0 0 1 8 27Z','M21 40A9.2 9.2 0 0 1 8 27L27 8A9.2 9.2 0 0 1 40 21ZM17.5 17.5L30.5 30.5'],
+ phone:['M40 33.5V38.5A3.4 3.4 0 0 1 36.3 41.9A33.7 33.7 0 0 1 21.6 36.7A33.2 33.2 0 0 1 11.4 26.5A33.7 33.7 0 0 1 6.2 11.7A3.4 3.4 0 0 1 9.6 8H14.7A3.4 3.4 0 0 1 18.1 10.9A21.8 21.8 0 0 0 19.3 15.7A3.4 3.4 0 0 1 18.6 19.2L16.4 21.4A27.2 27.2 0 0 0 26.6 31.6L28.8 29.4A3.4 3.4 0 0 1 32.4 28.7A21.8 21.8 0 0 0 37.1 29.9A3.4 3.4 0 0 1 40 33.5Z','M40 33.5V38.5A3.4 3.4 0 0 1 36.3 41.9A33.7 33.7 0 0 1 21.6 36.7A33.2 33.2 0 0 1 11.4 26.5A33.7 33.7 0 0 1 6.2 11.7A3.4 3.4 0 0 1 9.6 8H14.7A3.4 3.4 0 0 1 18.1 10.9A21.8 21.8 0 0 0 19.3 15.7A3.4 3.4 0 0 1 18.6 19.2L16.4 21.4A27.2 27.2 0 0 0 26.6 31.6L28.8 29.4A3.4 3.4 0 0 1 32.4 28.7A21.8 21.8 0 0 0 37.1 29.9A3.4 3.4 0 0 1 40 33.5ZM27 14A9 9 0 0 1 34 21M27 6A17 17 0 0 1 42 21']
+}
