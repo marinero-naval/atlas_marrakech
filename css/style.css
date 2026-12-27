@@ -347,15 +347,24 @@ dialog{border:none;background:var(--cream);padding:0;color:var(--ink);width:min(
 }
 @media(max-width:700px){.top .tabs button{padding:7px 24px}}
 
-/* Presentación de la app: aparece el arco, se escribe el nombre y todo se funde con la página. */
+/* Presentación de la app: aparece el arco, se escribe el nombre a mano y todo se funde con la página. */
 #intro{display:none}
-.opening #intro{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#fff;animation:intro-out .6s 2.3s ease-in-out forwards}
-.opening body{overflow:hidden;animation:intro-scroll 0s 2.3s forwards}
-#intro svg{width:96px;height:128px;color:var(--clay);animation:intro-logo .6s ease-out both}
-#intro p{margin:0;font-size:38px;font-weight:600;line-height:1.2;letter-spacing:-.03em}
-#intro span{display:inline-block;animation:intro-letter .34s calc(.55s + var(--i)*.12s) ease-out both}
-@keyframes intro-logo{from{opacity:0;transform:scale(.92)}}
-@keyframes intro-letter{from{opacity:0;transform:translateX(-5px)}}
+.opening #intro{display:block;position:fixed;inset:0;z-index:99;background:#fff}
+.opening body{overflow:hidden}
+#intro>div{position:absolute;left:0;right:0;display:grid;justify-items:center;gap:24px;transform:translateY(-50%);visibility:hidden}
+#intro .arch{width:67px;height:91px;color:var(--clay)}
+#intro .pen{width:154px;height:56px}
+#intro .pen path{stroke-dasharray:1 2}
+.play #intro{animation:intro-out .6s 2.9s ease-in-out forwards}
+.play body{animation:intro-scroll 0s 2.9s forwards}
+.play #intro>div{visibility:visible}
+.play #intro .arch{animation:intro-logo .5s ease-out both}
+.play #intro .pen path{animation:intro-write .65s .4s cubic-bezier(.4,.1,.5,.95) both}
+.play #intro .pen path:nth-child(2){animation-duration:.22s;animation-delay:1.13s}
+.play #intro .pen path:nth-child(3){animation-duration:.85s;animation-delay:1.43s}
+.play #intro .pen path:nth-child(4){animation-duration:.16s;animation-delay:2.36s}
+@keyframes intro-logo{from{opacity:0}}
+@keyframes intro-write{from{stroke-dashoffset:1;visibility:hidden}1%{visibility:visible}to{stroke-dashoffset:0}}
 @keyframes intro-out{to{opacity:0;visibility:hidden}}
 @keyframes intro-scroll{to{overflow:visible}}
 @media(prefers-reduced-motion:reduce){.opening #intro{display:none}.opening body{overflow:visible}}

@@ -12,7 +12,26 @@ try{
 }catch{}
 </script></head>
 <body>
-<div id="intro" aria-hidden="true"><svg viewBox="0 0 30 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 36V19Q3 9 15 3Q27 9 27 19V36ZM8 36V19Q8 13 15 8.5Q22 13 22 19V36"/><circle cx="15" cy="23" r="3.5" fill="currentColor"/><path d="M8 29H22M10 32.5H20"/></svg><p><span style="--i:0">M</span><span style="--i:1">a</span><span style="--i:2">r</span><span style="--i:3">r</span><span style="--i:4">a</span><span style="--i:5">k</span><span style="--i:6">e</span><span style="--i:7">c</span><span style="--i:8">h</span></p></div>
+<div id="intro" aria-hidden="true"><div>
+ <svg class="arch" viewBox="2 1.5 26 35.5" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 36V19Q3 9 15 3Q27 9 27 19V36ZM8 36V19Q8 13 15 8.5Q22 13 22 19V36"/><circle cx="15" cy="23" r="3.5" fill="currentColor"/><path d="M8 29H22M10 32.5H20"/></svg>
+ <svg class="pen" viewBox="70 72 1142 413" fill="none" stroke="currentColor" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M1069 341C1092 368 1120 387 1146 387C1178 387 1194 356 1194 320C1194 278 1168 248 1133 248C1096 248 1079 282 1064 315C1047 352 1024 378 993 378C956 378 937 345 931 318L920 278C926 305 932 330 932 358C932 415 905 467 840 467C826 467 815 464 806 457"/><path pathLength="1" d="M769 90L762 385"/><path pathLength="1" d="M682 92L562 150Q552 156 559 167C590 212 606 250 606 292C606 345 578 378 536 378C506 378 486 356 476 330L475 265C475 330 460 378 420 378C382 378 366 340 371 273C371 335 352 378 313 378C278 378 262 340 251 278C258 310 260 325 260 345C260 410 222 462 166 462C112 462 88 415 88 366C88 330 100 296 119 278"/><path pathLength="1" d="M413 183C407 165 396 152 381 152C358 152 342 180 334 205"/></svg>
+</div></div>
+<script>
+// Al abrirse la app, el iPhone reajusta el alto de la pantalla. El dibujo espera a que se quede quieto para no dar un salto.
+if(document.documentElement.classList.contains('opening')){
+ let height=0,still=0,turns=0
+ const wait=setInterval(()=>{
+  still=innerHeight===height?still+1:0
+  height=innerHeight
+  if((document.readyState==='loading'||still<5)&&++turns<30)return
+  clearInterval(wait)
+  // La franja de la hora queda fuera de la página. Se descuenta para centrar el conjunto en la pantalla entera.
+  const bar=navigator.standalone&&innerWidth<height?Math.min(100,Math.max(0,screen.height-height)):0
+  document.querySelector('#intro>div').style.top=(height-bar)/2+'px'
+  document.documentElement.classList.add('play')
+ },50)
+}
+</script>
 <header>
   <div class="shell mast">
     <button class="brand" onclick="go('map')" aria-label="Marrakech, inicio"><span lang="ar" dir="rtl">مراكش</span><svg viewBox="0 0 30 40" width="28" height="37" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 36V19Q3 9 15 3Q27 9 27 19V36ZM8 36V19Q8 13 15 8.5Q22 13 22 19V36"/><circle cx="15" cy="23" r="3.5" fill="currentColor"/><path d="M8 29H22M10 32.5H20"/></svg><span>Marrakech</span></button>
