@@ -155,6 +155,6 @@ Grabaciones de Peace Corps Morocco recortadas por expresión y palabras de Lingu
 - [«Riad» · Douae Benaboud](https://commons.wikimedia.org/wiki/File:LL-Q56426_%28ary%29-Douae_Benaboud-%D8%B1%D9%8A%D8%A7%D8%B6.wav)
 - [«Aseo» · Anass Sedrati](https://commons.wikimedia.org/wiki/File:LL-Q56426_%28ary%29-Anass_Sedrati-%D8%B7%D9%88%D8%A7%D9%84%D9%8A%D8%B7.wav)
 
-## Animación de entrada
+## Animación de entrada y cabecera
 
 - La palabra مراكش está trazada a partir de [Playpen Sans Arabic](https://github.com/google/fonts/tree/main/ofl/playpensansarabic), con licencia SIL Open Font 1.1.
