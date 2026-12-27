@@ -346,3 +346,16 @@ dialog{border:none;background:var(--cream);padding:0;color:var(--ink);width:min(
  .caution svg{width:46px;height:46px}
 }
 @media(max-width:700px){.top .tabs button{padding:7px 24px}}
+
+/* Presentación de la app: aparece el arco, se escribe el nombre y todo se funde con la página. */
+#intro{display:none}
+.opening #intro{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#fff;animation:intro-out .6s 2.3s ease-in-out forwards}
+.opening body{overflow:hidden;animation:intro-scroll 0s 2.3s forwards}
+#intro svg{width:96px;height:128px;color:var(--clay);animation:intro-logo .6s ease-out both}
+#intro p{margin:0;font-size:38px;font-weight:600;line-height:1.2;letter-spacing:-.03em}
+#intro span{display:inline-block;animation:intro-letter .34s calc(.55s + var(--i)*.12s) ease-out both}
+@keyframes intro-logo{from{opacity:0;transform:scale(.92)}}
+@keyframes intro-letter{from{opacity:0;transform:translateX(-5px)}}
+@keyframes intro-out{to{opacity:0;visibility:hidden}}
+@keyframes intro-scroll{to{overflow:visible}}
+@media(prefers-reduced-motion:reduce){.opening #intro{display:none}.opening body{overflow:visible}}

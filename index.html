@@ -3,8 +3,16 @@
 <meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-title" content="Marrakech">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="images/icono-180.png">
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/scenes.css"></head>
+<link rel="stylesheet" href="css/scenes.css">
+<script>
+// La presentación sale al abrir la app instalada desde cero, no al recargarla ni en el navegador.
+try{
+ if((navigator.standalone||matchMedia('(display-mode:standalone)').matches)&&!sessionStorage.getItem('atlas-intro'))document.documentElement.classList.add('opening')
+ sessionStorage.setItem('atlas-intro','1')
+}catch{}
+</script></head>
 <body>
+<div id="intro" aria-hidden="true"><svg viewBox="0 0 30 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 36V19Q3 9 15 3Q27 9 27 19V36ZM8 36V19Q8 13 15 8.5Q22 13 22 19V36"/><circle cx="15" cy="23" r="3.5" fill="currentColor"/><path d="M8 29H22M10 32.5H20"/></svg><p><span style="--i:0">M</span><span style="--i:1">a</span><span style="--i:2">r</span><span style="--i:3">r</span><span style="--i:4">a</span><span style="--i:5">k</span><span style="--i:6">e</span><span style="--i:7">c</span><span style="--i:8">h</span></p></div>
 <header>
   <div class="shell mast">
     <button class="brand" onclick="go('map')" aria-label="Marrakech, inicio"><span lang="ar" dir="rtl">مراكش</span><svg viewBox="0 0 30 40" width="28" height="37" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 36V19Q3 9 15 3Q27 9 27 19V36ZM8 36V19Q8 13 15 8.5Q22 13 22 19V36"/><circle cx="15" cy="23" r="3.5" fill="currentColor"/><path d="M8 29H22M10 32.5H20"/></svg><span>Marrakech</span></button>
